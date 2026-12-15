@@ -22,8 +22,10 @@ export default function AboutSection({ profile }: AboutSectionProps) {
   const stats = profile?.stats || [];
 
   return (
-    <section id="about" className="py-16 sm:py-24 lg:py-32 bg-[#0B0B0B] relative overflow-hidden border-b border-zinc-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+    <section id="about" className="py-16 sm:py-24 lg:py-32 bg-[#0A0C12] relative overflow-hidden border-b border-zinc-900">
+      <div className="absolute inset-0 studio-grid-bg opacity-35 pointer-events-none" />
+      <div className="absolute inset-0 studio-light-section pointer-events-none" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           <div className="lg:col-span-5 relative w-full max-w-md mx-auto lg:max-w-none">
             <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 shadow-2xl flex items-center justify-center">

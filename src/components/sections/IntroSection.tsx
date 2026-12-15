@@ -15,7 +15,8 @@ export default function IntroSection({ settings }: IntroSectionProps) {
 
   return (
     <section id="intro" className="py-16 sm:py-24 lg:py-28 bg-[#050505] relative overflow-hidden border-b border-zinc-900/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <div className="absolute inset-0 studio-light-section pointer-events-none" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
         <div className="text-xs font-mono tracking-[0.3em] text-blue-500 uppercase mb-6 flex items-center gap-3">
           <span className="w-8 h-[1px] bg-blue-500" />
           <span>01 — INTRODUCTION</span>

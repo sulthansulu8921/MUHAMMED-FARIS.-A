@@ -2,21 +2,26 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowDown, Sparkles } from 'lucide-react';
-import { Showreel, SiteSettings } from '@/lib/types';
+import { ProfileInfo, Showreel, SiteSettings } from '@/lib/types';
 
 interface HeroSectionProps {
   settings?: SiteSettings;
   showreel?: Showreel;
+  profile?: ProfileInfo;
 }
 
-export default function HeroSection({ settings, showreel }: HeroSectionProps) {
+export default function HeroSection({ settings, showreel, profile }: HeroSectionProps) {
   const videoSource = showreel?.active && showreel?.videoUrl ? showreel.videoUrl : '';
   const posterSource = showreel?.posterUrl || '';
+  const profileImg = profile?.profileImage || '/uploads/profile-faris.jpg';
+  const artistName = settings?.heroHeading || profile?.name || 'MUHAMMED FARIS. A';
 
   return (
     <section className="relative w-full min-h-[100svh] py-28 sm:py-32 flex items-center justify-center overflow-hidden bg-[#050505]">
-      <div className="absolute inset-0 z-0">
+      {/* Studio Architectural Grid + Key Lighting Backdrop */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
         {videoSource ? (
           <video
             autoPlay
@@ -25,22 +30,48 @@ export default function HeroSection({ settings, showreel }: HeroSectionProps) {
             playsInline
             preload="metadata"
             poster={posterSource || undefined}
-            className="w-full h-full object-cover opacity-45 filter contrast-125 saturate-90"
+            className="w-full h-full object-cover opacity-40 filter contrast-125 saturate-90"
           >
             <source src={videoSource} type="video/mp4" />
           </video>
         ) : (
-          <div className="w-full h-full bg-[radial-gradient(circle_at_50%_35%,_rgba(59,130,246,0.16),_rgba(5,5,5,0.95)_65%)]" />
+          <>
+            <div className="absolute inset-0 studio-grid-bg opacity-80" />
+            <div className="absolute inset-0 studio-light-hero" />
+          </>
         )}
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/70 to-[#050505]/80" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-[#050505]/60 to-[#050505]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505]/70" />
+        <div
+          className="absolute inset-x-0 top-0 h-px"
+          style={{
+            background: 'linear-gradient(90deg, transparent, rgba(59,130,246,0.45), transparent)',
+          }}
+        />
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-12 text-center flex flex-col items-center">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-900/80 border border-zinc-800 text-[11px] sm:text-xs font-mono tracking-widest text-zinc-400 mb-6">
-          <Sparkles size={12} className="text-blue-400" />
-          <span>{settings?.heroHeading || 'MUHAMMED FARIS. A'}</span>
+        {/* Profile Avatar + Studio Identity Badge */}
+        <div className="flex flex-col items-center gap-4 mb-6">
+          {profileImg && (
+            <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full p-[2px] bg-gradient-to-tr from-blue-500 via-cyan-400 to-violet-500 shadow-[0_0_35px_rgba(59,130,246,0.35)]">
+              <div className="relative w-full h-full rounded-full overflow-hidden bg-zinc-950">
+                <Image
+                  src={profileImg}
+                  alt={artistName}
+                  fill
+                  priority
+                  className="object-cover object-top"
+                  sizes="96px"
+                />
+              </div>
+            </div>
+          )}
+
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-900/85 border border-blue-500/30 text-xs font-mono tracking-widest text-zinc-200 shadow-lg">
+            <Sparkles size={12} className="text-blue-400" />
+            <span>{artistName}</span>
+          </div>
         </div>
 
         <h1 className="font-syne font-black text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] xl:text-[8.5rem] tracking-tight text-white uppercase max-w-6xl leading-[0.9] mb-6 drop-shadow-2xl">

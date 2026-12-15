@@ -1,16 +1,23 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { getSiteSettingsStore } from '@/lib/store';
+import { getProfileStore, getSiteSettingsStore } from '@/lib/store';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const settings = await getSiteSettingsStore();
+  const [settings, profile] = await Promise.all([
+    getSiteSettingsStore(),
+    getProfileStore(),
+  ]);
+
   const title =
     settings.seoTitle || 'Muhammed Faris A — VFX Artist, Video Editor & Graphic Designer';
   const description =
     settings.seoDescription ||
     'Portfolio of Muhammed Faris A, a VFX artist, graphic designer, videographer and video editor from Palakkad, Kerala.';
+  const previewImage = profile.profileImage || '/uploads/profile-faris.jpg';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://muhammed-faris-a.vercel.app';
 
   return {
+    metadataBase: new URL(siteUrl),
     title,
     description,
     keywords: [
@@ -26,18 +33,18 @@ export async function generateMetadata(): Promise<Metadata> {
       'Premiere Pro',
       'DaVinci Resolve',
     ],
-    authors: [{ name: 'MUHAMMED FARIS. A' }],
+    authors: [{ name: profile.name || 'MUHAMMED FARIS. A' }],
     openGraph: {
       title,
       description,
-      url: 'https://muhammedfaris.com',
-      siteName: 'MUHAMMED FARIS. A Portfolio',
+      url: '/',
+      siteName: `${profile.name || 'MUHAMMED FARIS. A'} Portfolio`,
       images: [
         {
-          url: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1200&auto=format&fit=crop',
-          width: 1200,
-          height: 630,
-          alt: 'MUHAMMED FARIS. A Portfolio',
+          url: previewImage,
+          width: 1000,
+          height: 1250,
+          alt: profile.name || 'MUHAMMED FARIS. A',
         },
       ],
       locale: 'en_US',
@@ -47,9 +54,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: 'summary_large_image',
       title,
       description,
-      images: [
-        'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1200&auto=format&fit=crop',
-      ],
+      images: [previewImage],
     },
   };
 }

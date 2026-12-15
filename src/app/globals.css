@@ -71,6 +71,27 @@ body {
   letter-spacing: 0.015em;
 }
 
+/* Lightweight GPU-free architectural grid & studio lighting */
+.studio-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.studio-light-hero {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 20%, rgba(59, 130, 246, 0.28), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 80% 35%, rgba(0, 240, 255, 0.14), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 20% 45%, rgba(139, 92, 246, 0.14), transparent 70%);
+}
+
+.studio-light-section {
+  background:
+    radial-gradient(ellipse 65% 50% at 15% 20%, rgba(59, 130, 246, 0.12), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 85% 80%, rgba(0, 240, 255, 0.08), transparent 65%);
+}
+
 .glow-accent {
   box-shadow: 0 0 30px rgba(59, 130, 246, 0.25);
 }

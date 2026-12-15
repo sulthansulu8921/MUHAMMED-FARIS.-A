@@ -55,7 +55,7 @@ export default async function HomePage() {
       <Navbar />
 
       <main>
-        <HeroSection settings={settings} showreel={showreel} />
+        <HeroSection settings={settings} showreel={showreel} profile={profile} />
         <IntroSection settings={settings} />
         <ServicesSection services={services} />
         <FeaturedWorkSection projects={projects} featuredOnly />
