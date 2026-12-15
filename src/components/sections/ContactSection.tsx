@@ -22,7 +22,7 @@ const projectTypes = [
 ];
 
 const budgetRanges = [
-  'Under $1,000',
+  '$500 - $1,000',
   '$1,000 - $3,000',
   '$3,000 - $5,000',
   '$5,000+',
@@ -34,7 +34,7 @@ export default function ContactSection({ profile, settings }: ContactSectionProp
     email: '',
     phone: '',
     projectType: 'Video Editing',
-    budget: '$1,000 - $3,000',
+    budget: '$500 - $1,000',
     message: '',
   });
 
@@ -78,7 +78,7 @@ export default function ContactSection({ profile, settings }: ContactSectionProp
           email: '',
           phone: '',
           projectType: 'Video Editing',
-          budget: '$1,000 - $3,000',
+          budget: '$500 - $1,000',
           message: '',
         });
       } else {
