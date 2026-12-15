@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Inquiry } from '@/lib/types';
+import { adminFetch } from '@/lib/admin-fetch';
 import { Mail, Phone, Calendar, Trash2, Search } from 'lucide-react';
 
 const STATUS_FILTERS: Array<'ALL' | Inquiry['status']> = [
@@ -22,10 +23,9 @@ export default function AdminInquiriesPage() {
   const fetchInquiries = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/inquiries');
-      if (res.ok) {
-        const data = await res.json();
-        setInquiries(Array.isArray(data) ? data : []);
+      const res = await adminFetch<Inquiry[]>('/api/inquiries');
+      if (res.ok && Array.isArray(res.data)) {
+        setInquiries(res.data);
       }
     } finally {
       setLoading(false);
@@ -37,7 +37,7 @@ export default function AdminInquiriesPage() {
   }, []);
 
   const handleStatusChange = async (id: string, status: Inquiry['status']) => {
-    const res = await fetch(`/api/inquiries/${id}`, {
+    const res = await adminFetch(`/api/inquiries/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status }),
@@ -49,7 +49,7 @@ export default function AdminInquiriesPage() {
 
   const handleDelete = async (id: string) => {
     if (!confirm('Delete this inquiry?')) return;
-    const res = await fetch(`/api/inquiries/${id}`, { method: 'DELETE' });
+    const res = await adminFetch(`/api/inquiries/${id}`, { method: 'DELETE' });
     if (res.ok) {
       fetchInquiries();
     }

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import MediaUploader from '@/components/admin/MediaUploader';
 import { ProfileInfo, SiteSettings } from '@/lib/types';
+import { adminFetch } from '@/lib/admin-fetch';
 import { Save, CheckCircle2, Plus, Trash2 } from 'lucide-react';
 
 export default function AdminSettingsPage() {
@@ -28,7 +29,7 @@ export default function AdminSettingsPage() {
     setError('');
 
     try {
-      const res = await fetch('/api/settings', {
+      const res = await adminFetch('/api/settings', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ profile, settings }),
@@ -38,8 +39,7 @@ export default function AdminSettingsPage() {
         setSaved(true);
         setTimeout(() => setSaved(false), 3000);
       } else {
-        const data = await res.json();
-        setError(data.message || 'Failed to save settings');
+        setError(res.errorMessage || 'Failed to save settings');
       }
     } catch {
       setError('Failed to save settings');

@@ -1,8 +1,11 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { CreativeTool } from '@/lib/types';
-import { Plus, Edit, Trash2, Save, CheckCircle2 } from 'lucide-react';
+import MediaUploader from '@/components/admin/MediaUploader';
+import { adminFetch } from '@/lib/admin-fetch';
+import { Plus, Edit, Trash2, Save, CheckCircle2, Film } from 'lucide-react';
 
 const ICON_OPTIONS = ['Film', 'Sparkles', 'Palette', 'Image', 'PenTool', 'Volume2'];
 
@@ -11,12 +14,12 @@ export default function AdminToolsPage() {
   const [editingTool, setEditingTool] = useState<Partial<CreativeTool> | null>(null);
   const [loading, setLoading] = useState(false);
   const [statusMsg, setStatusMsg] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
 
   const fetchTools = async () => {
-    const res = await fetch('/api/tools');
-    if (res.ok) {
-      const data = await res.json();
-      setTools(Array.isArray(data) ? data : []);
+    const res = await adminFetch<CreativeTool[]>('/api/tools');
+    if (res.ok && Array.isArray(res.data)) {
+      setTools(res.data);
     }
   };
 
@@ -33,22 +36,26 @@ export default function AdminToolsPage() {
     e.preventDefault();
     if (!editingTool || !editingTool.name?.trim()) return;
     setLoading(true);
+    setErrorMsg('');
 
     try {
       const url = editingTool.id ? `/api/tools/${editingTool.id}` : '/api/tools';
       const method = editingTool.id ? 'PUT' : 'POST';
 
-      const res = await fetch(url, {
+      const res = await adminFetch(url, {
         method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(editingTool),
       });
 
-      if (res.ok) {
-        setEditingTool(null);
-        await fetchTools();
-        showToast(editingTool.id ? 'Tool updated!' : 'Tool added!');
+      if (!res.ok) {
+        setErrorMsg(res.errorMessage || 'Failed to save tool');
+        return;
       }
+
+      setEditingTool(null);
+      await fetchTools();
+      showToast(editingTool.id ? 'Tool updated!' : 'Tool added!');
     } finally {
       setLoading(false);
     }
@@ -56,10 +63,13 @@ export default function AdminToolsPage() {
 
   const handleDelete = async (id: string, name: string) => {
     if (!confirm(`Delete tool "${name}"?`)) return;
-    const res = await fetch(`/api/tools/${id}`, { method: 'DELETE' });
+    setErrorMsg('');
+    const res = await adminFetch(`/api/tools/${id}`, { method: 'DELETE' });
     if (res.ok) {
       await fetchTools();
       showToast('Tool deleted');
+    } else {
+      setErrorMsg(res.errorMessage || 'Failed to delete tool');
     }
   };
 
@@ -81,6 +91,7 @@ export default function AdminToolsPage() {
             setEditingTool({
               name: '',
               category: 'Video Editing',
+              logoUrl: '',
               iconName: 'Film',
               sortOrder: tools.length + 1,
               published: true,
@@ -98,8 +109,14 @@ export default function AdminToolsPage() {
         </div>
       )}
 
+      {errorMsg && (
+        <div role="alert" className="p-4 rounded-xl bg-rose-950/60 border border-rose-800 text-rose-300 text-xs font-mono">
+          {errorMsg}
+        </div>
+      )}
+
       {editingTool && (
-        <form onSubmit={handleSave} className="p-6 rounded-3xl bg-zinc-900 border border-zinc-800 space-y-4">
+        <form onSubmit={handleSave} className="p-6 rounded-3xl bg-zinc-900 border border-zinc-800 space-y-5">
           <h3 className="font-syne font-bold text-lg text-white">
             {editingTool.id ? 'EDIT CREATIVE TOOL' : 'ADD CREATIVE TOOL'}
           </h3>
@@ -107,14 +124,14 @@ export default function AdminToolsPage() {
             <input
               type="text"
               required
-              placeholder="Tool Name (e.g. Adobe Premiere Pro)"
+              placeholder="Tool Name (e.g. After Effects)"
               value={editingTool.name || ''}
               onChange={(e) => setEditingTool({ ...editingTool, name: e.target.value })}
               className="md:col-span-2 px-4 py-3 rounded-xl bg-black border border-zinc-800 text-white font-syne text-sm"
             />
             <input
               type="text"
-              placeholder="Category (e.g. Video Editing)"
+              placeholder="Category (e.g. VFX & Motion)"
               value={editingTool.category || ''}
               onChange={(e) => setEditingTool({ ...editingTool, category: e.target.value })}
               className="px-4 py-3 rounded-xl bg-black border border-zinc-800 text-white text-xs font-mono"
@@ -126,11 +143,18 @@ export default function AdminToolsPage() {
             >
               {ICON_OPTIONS.map((icon) => (
                 <option key={icon} value={icon}>
-                  Icon: {icon}
+                  Fallback Icon: {icon}
                 </option>
               ))}
             </select>
           </div>
+
+          <MediaUploader
+            label="TOOL ICON / LOGO IMAGE"
+            value={editingTool.logoUrl || ''}
+            onChange={(url) => setEditingTool({ ...editingTool, logoUrl: url })}
+            accept="image/*"
+          />
 
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-6">
@@ -181,20 +205,36 @@ export default function AdminToolsPage() {
         {tools.map((tool) => (
           <div
             key={tool.id}
-            className="p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800 flex items-center justify-between gap-3"
+            className="p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 flex items-center justify-between gap-3"
           >
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <h4 className="font-syne font-bold text-base text-white truncate">{tool.name}</h4>
-                {!tool.published && (
-                  <span className="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 text-[9px] font-mono">
-                    HIDDEN
-                  </span>
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="relative w-12 h-12 rounded-xl bg-black border border-zinc-800 flex items-center justify-center overflow-hidden shrink-0">
+                {tool.logoUrl ? (
+                  <Image
+                    src={tool.logoUrl}
+                    alt={tool.name}
+                    fill
+                    className="object-contain p-1 bg-white rounded-xl"
+                    sizes="48px"
+                  />
+                ) : (
+                  <Film size={18} className="text-blue-400" />
                 )}
               </div>
-              <span className="text-[10px] font-mono text-zinc-500 uppercase block truncate">
-                {tool.category}
-              </span>
+
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <h4 className="font-syne font-bold text-base text-white truncate">{tool.name}</h4>
+                  {!tool.published && (
+                    <span className="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 text-[9px] font-mono">
+                      HIDDEN
+                    </span>
+                  )}
+                </div>
+                <span className="text-[10px] font-mono text-zinc-500 uppercase block truncate">
+                  {tool.category}
+                </span>
+              </div>
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0">

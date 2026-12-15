@@ -116,17 +116,19 @@
   "tools": [
     {
       "id": "tool-1",
-      "name": "Adobe Premiere Pro",
-      "category": "Video Editing",
-      "iconName": "Film",
+      "name": "After Effects",
+      "category": "VFX & Motion Graphics",
+      "logoUrl": "/tools/after-effects.png",
+      "iconName": "Sparkles",
       "sortOrder": 1,
       "published": true
     },
     {
       "id": "tool-2",
-      "name": "Adobe After Effects",
-      "category": "VFX & Motion Design",
-      "iconName": "Sparkles",
+      "name": "Premiere Pro",
+      "category": "Video Editing",
+      "logoUrl": "/tools/premiere-pro.png",
+      "iconName": "Film",
       "sortOrder": 2,
       "published": true
     },
@@ -134,32 +136,63 @@
       "id": "tool-3",
       "name": "DaVinci Resolve",
       "category": "Color Grading & Finishing",
+      "logoUrl": "/tools/davinci-resolve.jpg",
       "iconName": "Palette",
       "sortOrder": 3,
       "published": true
     },
     {
       "id": "tool-4",
-      "name": "Adobe Photoshop",
-      "category": "Graphic Design & Compositing",
-      "iconName": "Image",
+      "name": "Illustrator",
+      "category": "Vector & Graphic Design",
+      "logoUrl": "/tools/illustrator.jpg",
+      "iconName": "PenTool",
       "sortOrder": 4,
       "published": true
     },
     {
       "id": "tool-5",
-      "name": "Adobe Illustrator",
-      "category": "Vector & Branding Design",
-      "iconName": "PenTool",
+      "name": "Blender",
+      "category": "3D Modeling & CGI",
+      "logoUrl": "/tools/blender.jpg",
+      "iconName": "Sparkles",
       "sortOrder": 5,
       "published": true
     },
     {
       "id": "tool-6",
-      "name": "Adobe Audition",
-      "category": "Audio Engineering & Sound FX",
-      "iconName": "Volume2",
+      "name": "Nuke",
+      "category": "Node-Based VFX Compositing",
+      "logoUrl": "/tools/nuke.jpg",
+      "iconName": "Film",
       "sortOrder": 6,
+      "published": true
+    },
+    {
+      "id": "tool-7",
+      "name": "Photoshop",
+      "category": "Photo Manipulation & Design",
+      "logoUrl": "/tools/photoshop.png",
+      "iconName": "Image",
+      "sortOrder": 7,
+      "published": true
+    },
+    {
+      "id": "tool-8",
+      "name": "Adobe Audition",
+      "category": "Audio Mixing & Sound Design",
+      "logoUrl": "/tools/adobe-audition.png",
+      "iconName": "Volume2",
+      "sortOrder": 8,
+      "published": true
+    },
+    {
+      "id": "tool-9",
+      "name": "Adobe Animate",
+      "category": "2D Animation & Motion",
+      "logoUrl": "/tools/adobe-animate.png",
+      "iconName": "Sparkles",
+      "sortOrder": 9,
       "published": true
     }
   ],

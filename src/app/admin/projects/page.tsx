@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Project } from '@/lib/types';
+import { adminFetch } from '@/lib/admin-fetch';
 import { Plus, Edit, Trash2, Eye, Star, Search } from 'lucide-react';
 
 export default function AdminProjectsPage() {
@@ -30,7 +31,7 @@ export default function AdminProjectsPage() {
   }, []);
 
   const handleToggle = async (project: Project, field: 'published' | 'featured') => {
-    const res = await fetch(`/api/projects/${project.id}`, {
+    const res = await adminFetch(`/api/projects/${project.id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ [field]: !project[field] }),
@@ -42,7 +43,7 @@ export default function AdminProjectsPage() {
 
   const handleDelete = async (id: string, title: string) => {
     if (!confirm(`Delete project "${title}"?`)) return;
-    const res = await fetch(`/api/projects/${id}`, { method: 'DELETE' });
+    const res = await adminFetch(`/api/projects/${id}`, { method: 'DELETE' });
     if (res.ok) {
       fetchProjects();
     }

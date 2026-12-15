@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import MediaUploader from '@/components/admin/MediaUploader';
 import { Testimonial } from '@/lib/types';
+import { adminFetch } from '@/lib/admin-fetch';
 import { Plus, Trash2, Edit, Save, CheckCircle2, Quote } from 'lucide-react';
 import Image from 'next/image';
 
@@ -11,12 +12,12 @@ export default function AdminTestimonialsPage() {
   const [editingItem, setEditingItem] = useState<Partial<Testimonial> | null>(null);
   const [loading, setLoading] = useState(false);
   const [statusMsg, setStatusMsg] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
 
   const fetchItems = async () => {
-    const res = await fetch('/api/testimonials');
-    if (res.ok) {
-      const data = await res.json();
-      setItems(Array.isArray(data) ? data : []);
+    const res = await adminFetch<Testimonial[]>('/api/testimonials');
+    if (res.ok && Array.isArray(res.data)) {
+      setItems(res.data);
     }
   };
 
@@ -31,14 +32,18 @@ export default function AdminTestimonialsPage() {
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!editingItem || !editingItem.clientName?.trim() || !editingItem.review?.trim()) return;
+    if (!editingItem || !editingItem.clientName?.trim() || !editingItem.review?.trim()) {
+      setErrorMsg('Client name and review are required.');
+      return;
+    }
     setLoading(true);
+    setErrorMsg('');
 
     try {
       const url = editingItem.id ? `/api/testimonials/${editingItem.id}` : '/api/testimonials';
       const method = editingItem.id ? 'PUT' : 'POST';
 
-      const res = await fetch(url, {
+      const res = await adminFetch(url, {
         method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(editingItem),
@@ -48,6 +53,8 @@ export default function AdminTestimonialsPage() {
         setEditingItem(null);
         await fetchItems();
         showToast(editingItem.id ? 'Testimonial updated!' : 'Testimonial added!');
+      } else {
+        setErrorMsg(res.errorMessage || 'Failed to save testimonial');
       }
     } finally {
       setLoading(false);
@@ -56,10 +63,13 @@ export default function AdminTestimonialsPage() {
 
   const handleDelete = async (id: string, name: string) => {
     if (!confirm(`Delete testimonial from "${name}"?`)) return;
-    const res = await fetch(`/api/testimonials/${id}`, { method: 'DELETE' });
+    setErrorMsg('');
+    const res = await adminFetch(`/api/testimonials/${id}`, { method: 'DELETE' });
     if (res.ok) {
       await fetchItems();
       showToast('Testimonial deleted');
+    } else {
+      setErrorMsg(res.errorMessage || 'Failed to delete testimonial');
     }
   };
 
@@ -96,6 +106,12 @@ export default function AdminTestimonialsPage() {
       {statusMsg && (
         <div className="p-4 rounded-xl bg-emerald-950/60 border border-emerald-800 text-emerald-300 text-xs font-mono flex items-center gap-2">
           <CheckCircle2 size={16} /> {statusMsg}
+        </div>
+      )}
+
+      {errorMsg && (
+        <div role="alert" className="p-4 rounded-xl bg-rose-950/60 border border-rose-800 text-rose-300 text-xs font-mono">
+          {errorMsg}
         </div>
       )}
 

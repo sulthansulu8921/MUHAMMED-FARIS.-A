@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import MediaUploader from '@/components/admin/MediaUploader';
 import { MediaFile } from '@/lib/types';
+import { adminFetch } from '@/lib/admin-fetch';
 import { Search, Copy, Check, Trash2 } from 'lucide-react';
 import Image from 'next/image';
 
@@ -23,10 +24,9 @@ export default function AdminMediaPage() {
   const fetchMedia = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/media');
-      if (res.ok) {
-        const data = await res.json();
-        setMedia(Array.isArray(data) ? data : []);
+      const res = await adminFetch<MediaFile[]>('/api/media');
+      if (res.ok && Array.isArray(res.data)) {
+        setMedia(res.data);
       }
     } finally {
       setLoading(false);
@@ -45,7 +45,7 @@ export default function AdminMediaPage() {
 
   const handleDelete = async (item: MediaFile) => {
     if (!confirm(`Delete "${item.name}" from Media Library?`)) return;
-    const res = await fetch(`/api/media/${item.id}`, { method: 'DELETE' });
+    const res = await adminFetch(`/api/media/${item.id}`, { method: 'DELETE' });
     if (res.ok) {
       fetchMedia();
     }
@@ -53,10 +53,9 @@ export default function AdminMediaPage() {
 
   const handleUploadedOrUrl = async (url: string) => {
     if (!url) return;
-    // Uploaded files via /api/upload are already added to db.media; external URLs need explicit registration
     if (!url.startsWith('/uploads/')) {
       const name = url.split('/').pop()?.split('?')[0] || 'External Media';
-      await fetch('/api/media', {
+      await adminFetch('/api/media', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, url }),

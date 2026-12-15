@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import MediaUploader from '@/components/admin/MediaUploader';
 import { Service } from '@/lib/types';
+import { adminFetch } from '@/lib/admin-fetch';
 import { Plus, Edit, Trash2, Save, CheckCircle2 } from 'lucide-react';
 
 export default function AdminServicesPage() {
@@ -39,15 +40,14 @@ export default function AdminServicesPage() {
       const url = editingService.id ? `/api/services/${editingService.id}` : '/api/services';
       const method = editingService.id ? 'PUT' : 'POST';
 
-      const res = await fetch(url, {
+      const res = await adminFetch(url, {
         method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(editingService),
       });
 
-      const data = await res.json();
       if (!res.ok) {
-        setErrorMsg(data.message || 'Failed to save service');
+        setErrorMsg(res.errorMessage || 'Failed to save service');
         return;
       }
 
@@ -63,10 +63,12 @@ export default function AdminServicesPage() {
 
   const handleDelete = async (id: string, title: string) => {
     if (!confirm(`Delete service "${title}"?`)) return;
-    const res = await fetch(`/api/services/${id}`, { method: 'DELETE' });
+    const res = await adminFetch(`/api/services/${id}`, { method: 'DELETE' });
     if (res.ok) {
       await fetchServices();
       showToast('Service deleted');
+    } else {
+      setErrorMsg(res.errorMessage || 'Failed to delete service');
     }
   };
 

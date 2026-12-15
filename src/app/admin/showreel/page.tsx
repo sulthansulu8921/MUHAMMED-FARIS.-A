@@ -9,6 +9,7 @@ export default function AdminShowreelPage() {
   const [showreel, setShowreel] = useState<Showreel | null>(null);
   const [loading, setLoading] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
     fetch('/api/showreel')
@@ -20,6 +21,7 @@ export default function AdminShowreelPage() {
     e.preventDefault();
     if (!showreel) return;
     setLoading(true);
+    setErrorMsg('');
 
     try {
       const res = await fetch('/api/showreel', {
@@ -28,12 +30,20 @@ export default function AdminShowreelPage() {
         body: JSON.stringify(showreel),
       });
 
+      if (res.status === 401) {
+        window.location.assign('/admin/login');
+        return;
+      }
+
       if (res.ok) {
         setSaved(true);
         setTimeout(() => setSaved(false), 3000);
+      } else {
+        const data = await res.json();
+        setErrorMsg(data.message || 'Failed to update showreel');
       }
-    } catch (err) {
-      alert('Failed to update showreel');
+    } catch {
+      setErrorMsg('Failed to update showreel');
     } finally {
       setLoading(false);
     }
@@ -57,6 +67,12 @@ export default function AdminShowreelPage() {
       {saved && (
         <div className="p-4 rounded-xl bg-emerald-950/60 border border-emerald-800 text-emerald-300 text-xs font-mono flex items-center gap-2">
           <CheckCircle2 size={16} /> SHOWREEL UPDATED SUCCESSFULLY!
+        </div>
+      )}
+
+      {errorMsg && (
+        <div role="alert" className="p-4 rounded-xl bg-rose-950/60 border border-rose-800 text-rose-300 text-xs font-mono">
+          {errorMsg}
         </div>
       )}
 

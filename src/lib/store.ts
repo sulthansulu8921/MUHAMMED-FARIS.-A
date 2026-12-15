@@ -532,6 +532,7 @@ export async function saveToolStore(tool: Partial<CreativeTool> & { name: string
     id: `tool-${Date.now()}`,
     name: tool.name,
     category: tool.category || 'Creative Tool',
+    logoUrl: tool.logoUrl || '',
     iconName: tool.iconName || 'Film',
     sortOrder: typeof tool.sortOrder === 'number' ? tool.sortOrder : db.tools.length + 1,
     published: tool.published ?? true,
