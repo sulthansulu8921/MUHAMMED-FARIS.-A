@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getSiteSettingsStore, updateSiteSettingsStore, getProfileStore, updateProfileStore } from '@/lib/store';
 import { requireAdmin } from '@/lib/auth';
+import { revalidateSitePaths } from '@/lib/revalidate';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,10 +27,13 @@ export async function PUT(request: Request) {
       updatedProfile = await updateProfileStore(profile);
     }
 
+    revalidateSitePaths();
+
     return NextResponse.json({
       success: true,
       settings: updatedSettings,
       profile: updatedProfile,
+      savedAt: new Date().toISOString(),
     });
   } catch {
     return NextResponse.json({ success: false, message: 'Failed to update settings' }, { status: 500 });

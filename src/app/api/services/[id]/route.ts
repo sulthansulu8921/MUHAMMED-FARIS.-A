@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { saveServiceStore, deleteServiceStore, getServicesStore } from '@/lib/store';
 import { requireAdmin } from '@/lib/auth';
+import { revalidateSitePaths } from '@/lib/revalidate';
 
 export async function PUT(request: Request, { params }: { params: { id: string } }) {
   const auth = await requireAdmin();
@@ -18,6 +19,7 @@ export async function PUT(request: Request, { params }: { params: { id: string }
       title: typeof body?.title === 'string' && body.title.trim() ? body.title.trim() : existing.title,
       id: params.id,
     });
+    revalidateSitePaths();
     return NextResponse.json({ success: true, service: updated });
   } catch {
     return NextResponse.json({ success: false, message: 'Failed to update service' }, { status: 500 });
@@ -33,6 +35,7 @@ export async function DELETE(request: Request, { params }: { params: { id: strin
     if (!deleted) {
       return NextResponse.json({ success: false, message: 'Service not found' }, { status: 404 });
     }
+    revalidateSitePaths();
     return NextResponse.json({ success: true });
   } catch {
     return NextResponse.json({ success: false, message: 'Failed to delete service' }, { status: 500 });

@@ -15,6 +15,12 @@ import path from 'path';
 const DB_FILE_PATH = path.join(process.cwd(), 'src/data/db.json');
 const TMP_DB_FILE_PATH = '/tmp/fari-db.json';
 
+export interface AdminAuthConfig {
+  email: string;
+  password: string;
+  updatedAt: string;
+}
+
 export interface DatabaseSchema {
   profile: ProfileInfo;
   settings: SiteSettings;
@@ -27,6 +33,8 @@ export interface DatabaseSchema {
   testimonials: Testimonial[];
   inquiries: Inquiry[];
   media: MediaFile[];
+  adminAuth?: AdminAuthConfig;
+  lastSavedAt?: string;
 }
 
 const getInitialData = (): DatabaseSchema => ({
@@ -65,6 +73,8 @@ function mergeWithDefaults(parsed: Partial<DatabaseSchema>): DatabaseSchema {
     testimonials: Array.isArray(parsed.testimonials) ? parsed.testimonials : defaults.testimonials,
     inquiries: Array.isArray(parsed.inquiries) ? parsed.inquiries : defaults.inquiries,
     media: Array.isArray(parsed.media) ? parsed.media : defaults.media,
+    adminAuth: parsed.adminAuth,
+    lastSavedAt: parsed.lastSavedAt,
   };
 }
 
@@ -182,14 +192,19 @@ export async function readDBAsync(): Promise<DatabaseSchema> {
 }
 
 export async function writeDBAsync(data: DatabaseSchema): Promise<void> {
+  const stamped: DatabaseSchema = {
+    ...data,
+    lastSavedAt: new Date().toISOString(),
+  };
+
   if (isSupabaseConfigured()) {
     const client = getSupabaseAdmin();
     if (client) {
       try {
         const { error } = await client.from('cms_store').upsert({
           id: 'main',
-          data,
-          updated_at: new Date().toISOString(),
+          data: stamped,
+          updated_at: stamped.lastSavedAt,
         });
         if (!error) {
           return;
@@ -201,7 +216,24 @@ export async function writeDBAsync(data: DatabaseSchema): Promise<void> {
     }
   }
 
-  writeLocalDB(data);
+  writeLocalDB(stamped);
+}
+
+export async function getAdminAuthStore(): Promise<AdminAuthConfig | null> {
+  const db = await readDBAsync();
+  return db.adminAuth || null;
+}
+
+export async function saveAdminAuthStore(email: string, password: string): Promise<AdminAuthConfig> {
+  const db = await readDBAsync();
+  const nextAuth: AdminAuthConfig = {
+    email: email.trim(),
+    password: password.trim(),
+    updatedAt: new Date().toISOString(),
+  };
+  db.adminAuth = nextAuth;
+  await writeDBAsync(db);
+  return nextAuth;
 }
 
 // Keep sync exports for backwards compatibility if referenced

@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Quote, ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import { Testimonial } from '@/lib/types';
+import Reveal from '@/components/ui/Reveal';
 
 interface TestimonialsSectionProps {
   testimonials: Testimonial[];
@@ -37,7 +38,8 @@ export default function TestimonialsSection({ testimonials }: TestimonialsSectio
           </h2>
         </div>
 
-        <div className="relative p-6 sm:p-10 md:p-14 rounded-3xl bg-zinc-900/60 border border-zinc-800 shadow-2xl flex flex-col items-center text-center">
+        <Reveal>
+          <div className="relative p-6 sm:p-10 md:p-14 rounded-3xl bg-zinc-900/60 border border-zinc-800 shadow-2xl flex flex-col items-center text-center">
           <Quote size={42} className="text-blue-500/40 mb-6 sm:mb-8" />
 
           <div key={current.id} className="flex flex-col items-center max-w-3xl">
@@ -85,7 +87,8 @@ export default function TestimonialsSection({ testimonials }: TestimonialsSectio
               </button>
             </div>
           )}
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

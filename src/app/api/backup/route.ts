@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { readDBAsync, writeDBAsync, DatabaseSchema } from '@/lib/store';
 import { requireAdmin } from '@/lib/auth';
+import { revalidateSitePaths } from '@/lib/revalidate';
 
 export const dynamic = 'force-dynamic';
 
@@ -47,6 +48,7 @@ export async function POST(request: Request) {
     };
 
     await writeDBAsync(merged);
+    revalidateSitePaths();
     return NextResponse.json({ success: true, message: 'Portfolio data restored successfully' });
   } catch {
     return NextResponse.json(

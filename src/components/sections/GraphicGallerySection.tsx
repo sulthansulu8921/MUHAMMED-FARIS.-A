@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Maximize2 } from 'lucide-react';
 import LightboxModal from '@/components/ui/LightboxModal';
 import { GalleryItem } from '@/lib/types';
+import Reveal from '@/components/ui/Reveal';
 
 interface GraphicGallerySectionProps {
   gallery: GalleryItem[];
@@ -57,11 +58,11 @@ export default function GraphicGallerySection({ gallery }: GraphicGallerySection
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredItems.map((item, idx) => (
-            <div
-              key={item.id}
-              className="group relative rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 aspect-[4/5] cursor-pointer"
-              onClick={() => setLightboxIndex(idx)}
-            >
+            <Reveal key={item.id} delayMs={Math.min((idx % 3) * 60, 180)}>
+              <div
+                className="group relative rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 aspect-[4/5] cursor-pointer hover:border-blue-500/50 transition-colors"
+                onClick={() => setLightboxIndex(idx)}
+              >
               <Image
                 src={item.imageUrl}
                 alt={item.title}
@@ -86,7 +87,8 @@ export default function GraphicGallerySection({ gallery }: GraphicGallerySection
                   </h3>
                 </div>
               </div>
-            </div>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>

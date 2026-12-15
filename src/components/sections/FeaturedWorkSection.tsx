@@ -6,6 +6,7 @@ import { ArrowUpRight, Play, Film } from 'lucide-react';
 import Image from 'next/image';
 import { Project } from '@/lib/types';
 import { parseVideoLink } from '@/lib/media-links';
+import Reveal from '@/components/ui/Reveal';
 
 interface FeaturedWorkSectionProps {
   projects: Project[];
@@ -99,12 +100,16 @@ export default function FeaturedWorkSection({
               const isHovered = hoveredProjectId === project.id;
 
               return (
-                <div
+                <Reveal
                   key={project.id}
+                  delayMs={Math.min((index % 3) * 70, 200)}
                   className={`${colSpan} project-card group relative flex flex-col`}
-                  onMouseEnter={() => setHoveredProjectId(project.id)}
-                  onMouseLeave={() => setHoveredProjectId(null)}
                 >
+                  <div
+                    onMouseEnter={() => setHoveredProjectId(project.id)}
+                    onMouseLeave={() => setHoveredProjectId(null)}
+                    className="flex flex-col"
+                  >
                   <Link href={`/work/${project.slug}`} className="block relative">
                     <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800/80 shadow-2xl">
                       {isHovered && project.previewVideoUrl ? (
@@ -169,7 +174,8 @@ export default function FeaturedWorkSection({
                       {project.description}
                     </p>
                   </Link>
-                </div>
+                  </div>
+                </Reveal>
               );
             })}
           </div>

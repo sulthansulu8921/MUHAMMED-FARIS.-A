@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getServicesStore, saveServiceStore } from '@/lib/store';
 import { requireAdmin } from '@/lib/auth';
+import { revalidateSitePaths } from '@/lib/revalidate';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,6 +20,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, message: 'Service title is required' }, { status: 400 });
     }
     const service = await saveServiceStore({ ...body, title: body.title.trim() });
+    revalidateSitePaths();
     return NextResponse.json({ success: true, service }, { status: 201 });
   } catch {
     return NextResponse.json({ success: false, message: 'Failed to add service' }, { status: 500 });

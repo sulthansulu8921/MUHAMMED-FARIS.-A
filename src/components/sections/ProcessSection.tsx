@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Reveal from '@/components/ui/Reveal';
 
 const steps = [
   {
@@ -45,27 +46,28 @@ export default function ProcessSection() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 lg:gap-8 relative">
-          {steps.map((step) => (
-            <div
-              key={step.number}
-              className="relative p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800/80 flex flex-col justify-between h-full group hover:border-blue-500/50 transition-colors duration-150"
-            >
-              <div className="flex items-center justify-between mb-8">
-                <span className="font-mono text-2xl font-black text-blue-500">
-                  {step.number}
-                </span>
-                <span className="w-2 h-2 rounded-full bg-zinc-700 group-hover:bg-blue-400 transition-colors" />
-              </div>
+          {steps.map((step, idx) => (
+            <Reveal key={step.number} delayMs={idx * 60}>
+              <div
+                className="relative p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800/80 flex flex-col justify-between h-full group hover:border-blue-500/50 hover:-translate-y-1 transition-all duration-200"
+              >
+                <div className="flex items-center justify-between mb-8">
+                  <span className="font-mono text-2xl font-black text-blue-500 group-hover:scale-110 transition-transform">
+                    {step.number}
+                  </span>
+                  <span className="w-2 h-2 rounded-full bg-zinc-700 group-hover:bg-blue-400 transition-colors" />
+                </div>
 
-              <div>
-                <h3 className="font-syne font-extrabold text-2xl sm:text-3xl text-white tracking-tight uppercase mb-3 group-hover:text-blue-300 transition-colors">
-                  {step.title}
-                </h3>
-                <p className="text-sm text-zinc-300 font-normal leading-relaxed">
-                  {step.description}
-                </p>
+                <div>
+                  <h3 className="font-syne font-extrabold text-2xl sm:text-3xl text-white tracking-tight uppercase mb-3 group-hover:text-blue-300 transition-colors">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm text-zinc-300 font-normal leading-relaxed">
+                    {step.description}
+                  </p>
+                </div>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

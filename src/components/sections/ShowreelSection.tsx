@@ -3,6 +3,7 @@
 import React from 'react';
 import VideoPlayer from '@/components/ui/VideoPlayer';
 import { Showreel } from '@/lib/types';
+import Reveal from '@/components/ui/Reveal';
 
 interface ShowreelSectionProps {
   showreel?: Showreel;
@@ -34,13 +35,13 @@ export default function ShowreelSection({ showreel }: ShowreelSectionProps) {
           </p>
         </div>
 
-        <div className="max-w-5xl mx-auto">
+        <Reveal direction="scale" className="max-w-5xl mx-auto">
           <VideoPlayer
             src={showreel.videoUrl}
             poster={showreel.posterUrl || undefined}
             className="aspect-[16/9] shadow-2xl border-zinc-800"
           />
-        </div>
+        </Reveal>
       </div>
     </section>
   );

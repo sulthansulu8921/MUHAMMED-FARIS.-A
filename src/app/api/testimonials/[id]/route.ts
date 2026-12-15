@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { saveTestimonialStore, deleteTestimonialStore, getTestimonialsStore } from '@/lib/store';
 import { requireAdmin } from '@/lib/auth';
+import { revalidateSitePaths } from '@/lib/revalidate';
 
 export async function PUT(request: Request, { params }: { params: { id: string } }) {
   const auth = await requireAdmin();
@@ -19,6 +20,7 @@ export async function PUT(request: Request, { params }: { params: { id: string }
       review: body?.review || existing.review,
       id: params.id,
     });
+    revalidateSitePaths();
     return NextResponse.json({ success: true, item: updated });
   } catch {
     return NextResponse.json({ success: false, message: 'Failed to update testimonial' }, { status: 500 });
@@ -34,6 +36,7 @@ export async function DELETE(request: Request, { params }: { params: { id: strin
     if (!deleted) {
       return NextResponse.json({ success: false, message: 'Testimonial not found' }, { status: 404 });
     }
+    revalidateSitePaths();
     return NextResponse.json({ success: true });
   } catch {
     return NextResponse.json({ success: false, message: 'Failed to delete testimonial' }, { status: 500 });

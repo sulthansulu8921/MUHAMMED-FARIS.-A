@@ -6,6 +6,7 @@ import { MapPin, Play, X } from 'lucide-react';
 import { VideographyItem } from '@/lib/types';
 import LightboxModal from '@/components/ui/LightboxModal';
 import VideoPlayer from '@/components/ui/VideoPlayer';
+import Reveal from '@/components/ui/Reveal';
 
 interface VideographySectionProps {
   items: VideographyItem[];
@@ -45,11 +46,11 @@ export default function VideographySection({ items }: VideographySectionProps) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {published.map((item, idx) => (
-            <div
-              key={item.id}
-              onClick={() => handleOpenItem(item, idx)}
-              className="group relative rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 aspect-[16/10] cursor-pointer"
-            >
+            <Reveal key={item.id} delayMs={Math.min(idx * 60, 200)}>
+              <div
+                onClick={() => handleOpenItem(item, idx)}
+                className="group relative rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 aspect-[16/10] cursor-pointer hover:border-blue-500/50 transition-colors"
+              >
               <Image
                 src={item.imageUrl}
                 alt={item.title}
@@ -85,7 +86,8 @@ export default function VideographySection({ items }: VideographySectionProps) {
                   )}
                 </div>
               </div>
-            </div>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>

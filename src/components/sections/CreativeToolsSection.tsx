@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { Film, Sparkles, Palette, Image as ImageIcon, PenTool, Volume2 } from 'lucide-react';
 import { CreativeTool } from '@/lib/types';
+import Reveal from '@/components/ui/Reveal';
 
 interface CreativeToolsSectionProps {
   tools: CreativeTool[];
@@ -41,36 +42,37 @@ export default function CreativeToolsSection({ tools }: CreativeToolsSectionProp
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 sm:gap-6">
-          {publishedTools.map((tool) => (
-            <div
-              key={tool.id}
-              className="group p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-blue-500/60 transition-colors duration-150 flex flex-col items-center text-center"
-            >
-              <div className="relative w-16 h-16 rounded-2xl bg-black/80 border border-zinc-800 flex items-center justify-center mb-4 overflow-hidden group-hover:border-blue-500/50 transition-colors duration-150 p-1.5">
-                {tool.logoUrl ? (
-                  <div className="relative w-full h-full rounded-xl overflow-hidden bg-white">
-                    <Image
-                      src={tool.logoUrl}
-                      alt={tool.name}
-                      fill
-                      className="object-contain p-0.5"
-                      sizes="64px"
-                    />
-                  </div>
-                ) : tool.iconName && iconMap[tool.iconName] ? (
-                  iconMap[tool.iconName]
-                ) : (
-                  <Film size={28} className="text-blue-400" />
-                )}
-              </div>
+          {publishedTools.map((tool, idx) => (
+            <Reveal key={tool.id} delayMs={Math.min(idx * 45, 220)} direction="scale">
+              <div
+                className="group p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-blue-500/60 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-950/30 transition-all duration-200 flex flex-col items-center text-center h-full"
+              >
+                <div className="relative w-16 h-16 rounded-2xl bg-black/80 border border-zinc-800 flex items-center justify-center mb-4 overflow-hidden group-hover:scale-105 group-hover:border-blue-500/50 transition-all duration-200 p-1.5">
+                  {tool.logoUrl ? (
+                    <div className="relative w-full h-full rounded-xl overflow-hidden bg-white">
+                      <Image
+                        src={tool.logoUrl}
+                        alt={tool.name}
+                        fill
+                        className="object-contain p-0.5"
+                        sizes="64px"
+                      />
+                    </div>
+                  ) : tool.iconName && iconMap[tool.iconName] ? (
+                    iconMap[tool.iconName]
+                  ) : (
+                    <Film size={28} className="text-blue-400" />
+                  )}
+                </div>
 
-              <h3 className="font-syne font-bold text-lg sm:text-xl text-white group-hover:text-blue-300 transition-colors mb-1">
-                {tool.name}
-              </h3>
-              <span className="text-xs font-mono text-zinc-400 uppercase tracking-wider">
-                {tool.category}
-              </span>
-            </div>
+                <h3 className="font-syne font-bold text-lg sm:text-xl text-white group-hover:text-blue-300 transition-colors mb-1">
+                  {tool.name}
+                </h3>
+                <span className="text-xs font-mono text-zinc-400 uppercase tracking-wider">
+                  {tool.category}
+                </span>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>

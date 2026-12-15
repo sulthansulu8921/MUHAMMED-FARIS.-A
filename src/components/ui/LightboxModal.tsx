@@ -60,7 +60,7 @@ export default function LightboxModal({
 
   return (
     <div
-      className="fixed inset-0 z-[10000] bg-black/95 flex flex-col justify-between p-4 md:p-8"
+      className="fixed inset-0 z-[10000] bg-black/95 flex flex-col justify-between p-4 md:p-8 animate-modal-pop"
       onClick={onClose}
     >
       <div className="flex items-center justify-between z-10" onClick={(e) => e.stopPropagation()}>

@@ -39,12 +39,24 @@ async function importHmacKey(): Promise<CryptoKey> {
   );
 }
 
-export function validateAdminCredentials(email: string, password: string): { valid: boolean; normalizedEmail: string } {
-  const configuredEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
-  const configuredPassword = (process.env.ADMIN_PASSWORD || '').trim();
-
+export function validateAdminCredentials(
+  email: string,
+  password: string,
+  customAuth?: { email?: string; password?: string } | null
+): { valid: boolean; normalizedEmail: string } {
   const inputEmail = email.trim().toLowerCase();
   const inputPassword = password.trim();
+
+  if (customAuth?.email && customAuth?.password) {
+    const customEmail = customAuth.email.trim().toLowerCase();
+    return {
+      valid: inputEmail === customEmail && inputPassword === customAuth.password.trim(),
+      normalizedEmail: customEmail,
+    };
+  }
+
+  const configuredEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  const configuredPassword = (process.env.ADMIN_PASSWORD || '').trim();
 
   if (configuredEmail && configuredPassword) {
     return {

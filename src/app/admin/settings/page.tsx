@@ -10,7 +10,7 @@ export default function AdminSettingsPage() {
   const [profile, setProfile] = useState<ProfileInfo | null>(null);
   const [settings, setSettings] = useState<SiteSettings | null>(null);
   const [loading, setLoading] = useState(false);
-  const [saved, setSaved] = useState(false);
+  const [savedAt, setSavedAt] = useState<string | null>(null);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -36,8 +36,8 @@ export default function AdminSettingsPage() {
       });
 
       if (res.ok) {
-        setSaved(true);
-        setTimeout(() => setSaved(false), 3000);
+        setSavedAt(new Date().toLocaleTimeString());
+        setTimeout(() => setSavedAt(null), 5000);
       } else {
         setError(res.errorMessage || 'Failed to save settings');
       }
@@ -63,9 +63,9 @@ export default function AdminSettingsPage() {
         </h1>
       </div>
 
-      {saved && (
+      {savedAt && (
         <div className="p-4 rounded-xl bg-emerald-950/60 border border-emerald-800 text-emerald-300 text-xs font-mono flex items-center gap-2">
-          <CheckCircle2 size={16} /> SETTINGS UPDATED SUCCESSFULLY!
+          <CheckCircle2 size={16} /> SETTINGS UPDATED & LIVE SITE REFRESHED AT {savedAt}
         </div>
       )}
 

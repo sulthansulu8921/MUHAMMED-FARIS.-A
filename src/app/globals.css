@@ -81,15 +81,72 @@ body {
 
 .studio-light-hero {
   background:
-    radial-gradient(ellipse 70% 50% at 50% 20%, rgba(59, 130, 246, 0.28), transparent 70%),
-    radial-gradient(ellipse 45% 40% at 80% 35%, rgba(0, 240, 255, 0.14), transparent 70%),
-    radial-gradient(ellipse 45% 40% at 20% 45%, rgba(139, 92, 246, 0.14), transparent 70%);
+    radial-gradient(ellipse 70% 50% at 50% 20%, rgba(59, 130, 246, 0.3), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 80% 35%, rgba(0, 240, 255, 0.16), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 20% 45%, rgba(139, 92, 246, 0.16), transparent 70%);
 }
 
 .studio-light-section {
   background:
     radial-gradient(ellipse 65% 50% at 15% 20%, rgba(59, 130, 246, 0.12), transparent 65%),
     radial-gradient(ellipse 55% 45% at 85% 80%, rgba(0, 240, 255, 0.08), transparent 65%);
+}
+
+/* Hardware-accelerated studio animations */
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes studioPulse {
+  0%, 100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes studioBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-hero-enter {
+  animation: heroEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-studio-pulse {
+  animation: studioPulse 5s ease-in-out infinite;
+}
+
+.animate-studio-bob {
+  animation: studioBob 2s ease-in-out infinite;
+}
+
+.animate-modal-pop {
+  animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .glow-accent {
@@ -101,9 +158,18 @@ body {
 }
 
 .project-card-image {
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project-card:hover .project-card-image {
-  transform: scale(1.04);
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-enter,
+  .animate-studio-pulse,
+  .animate-studio-bob,
+  .animate-modal-pop {
+    animation: none !important;
+  }
 }

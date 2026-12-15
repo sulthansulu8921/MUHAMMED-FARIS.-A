@@ -37,7 +37,7 @@ export default function HeroSection({ settings, showreel, profile }: HeroSection
         ) : (
           <>
             <div className="absolute inset-0 studio-grid-bg opacity-80" />
-            <div className="absolute inset-0 studio-light-hero" />
+            <div className="absolute inset-0 studio-light-hero animate-studio-pulse" />
           </>
         )}
 
@@ -52,9 +52,12 @@ export default function HeroSection({ settings, showreel, profile }: HeroSection
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-12 text-center flex flex-col items-center">
         {/* Profile Avatar + Studio Identity Badge */}
-        <div className="flex flex-col items-center gap-4 mb-6">
+        <div
+          className="flex flex-col items-center gap-4 mb-6 animate-hero-enter"
+          style={{ animationDelay: '0ms' }}
+        >
           {profileImg && (
-            <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full p-[2px] bg-gradient-to-tr from-blue-500 via-cyan-400 to-violet-500 shadow-[0_0_35px_rgba(59,130,246,0.35)]">
+            <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full p-[2px] bg-gradient-to-tr from-blue-500 via-cyan-400 to-violet-500 shadow-[0_0_35px_rgba(59,130,246,0.35)] transition-transform duration-300 hover:scale-105">
               <div className="relative w-full h-full rounded-full overflow-hidden bg-zinc-950">
                 <Image
                   src={profileImg}
@@ -74,11 +77,17 @@ export default function HeroSection({ settings, showreel, profile }: HeroSection
           </div>
         </div>
 
-        <h1 className="font-syne font-black text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] xl:text-[8.5rem] tracking-tight text-white uppercase max-w-6xl leading-[0.9] mb-6 drop-shadow-2xl">
+        <h1
+          className="font-syne font-black text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] xl:text-[8.5rem] tracking-tight text-white uppercase max-w-6xl leading-[0.9] mb-6 drop-shadow-2xl animate-hero-enter"
+          style={{ animationDelay: '70ms' }}
+        >
           {settings?.heroStatement || 'I CREATE VISUALS THAT TELL STORIES.'}
         </h1>
 
-        <div className="flex flex-wrap justify-center items-center gap-x-3 sm:gap-x-4 gap-y-2 text-xs sm:text-sm md:text-base font-bold tracking-[0.2em] sm:tracking-[0.25em] text-blue-400 uppercase mb-6">
+        <div
+          className="flex flex-wrap justify-center items-center gap-x-3 sm:gap-x-4 gap-y-2 text-xs sm:text-sm md:text-base font-bold tracking-[0.2em] sm:tracking-[0.25em] text-blue-400 uppercase mb-6 animate-hero-enter"
+          style={{ animationDelay: '130ms' }}
+        >
           {(settings?.heroSubheading || 'VFX ARTIST · GRAPHIC DESIGNER · VIDEOGRAPHER · VIDEO EDITOR')
             .split(/[·•]/)
             .map((role) => role.trim())
@@ -91,21 +100,27 @@ export default function HeroSection({ settings, showreel, profile }: HeroSection
             ))}
         </div>
 
-        <p className="text-base sm:text-lg md:text-xl text-zinc-300 max-w-2xl font-normal mb-10 leading-relaxed">
+        <p
+          className="text-base sm:text-lg md:text-xl text-zinc-300 max-w-2xl font-normal mb-10 leading-relaxed animate-hero-enter"
+          style={{ animationDelay: '180ms' }}
+        >
           {settings?.heroSecondaryText || 'Transforming ideas, footage and imagination into powerful visual experiences.'}
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto justify-center">
+        <div
+          className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto justify-center animate-hero-enter"
+          style={{ animationDelay: '230ms' }}
+        >
           <Link
             href="/#work"
-            className="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-black hover:bg-blue-400 hover:text-white font-extrabold text-xs tracking-widest uppercase transition-colors duration-150 shadow-xl shadow-white/10"
+            className="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-black hover:bg-blue-400 hover:text-white font-extrabold text-xs tracking-widest uppercase transition-all duration-200 hover:-translate-y-0.5 shadow-xl shadow-white/10"
           >
             EXPLORE MY WORK
           </Link>
 
           <Link
             href="/#contact"
-            className="w-full sm:w-auto px-8 py-4 rounded-full bg-zinc-900/90 border border-zinc-700 hover:border-blue-500 text-white font-extrabold text-xs tracking-widest uppercase transition-colors duration-150 hover:bg-zinc-800"
+            className="w-full sm:w-auto px-8 py-4 rounded-full bg-zinc-900/90 border border-zinc-700 hover:border-blue-500 text-white font-extrabold text-xs tracking-widest uppercase transition-all duration-200 hover:-translate-y-0.5 hover:bg-zinc-800"
           >
             LET&apos;S CREATE
           </Link>
@@ -120,7 +135,7 @@ export default function HeroSection({ settings, showreel, profile }: HeroSection
         }}
       >
         <span className="text-[10px] font-mono tracking-[0.3em] text-zinc-500 uppercase">SCROLL TO EXPLORE</span>
-        <span className="p-2 rounded-full border border-zinc-800 text-zinc-400 hover:text-white hover:border-blue-500 transition-colors">
+        <span className="p-2 rounded-full border border-zinc-800 text-zinc-400 hover:text-white hover:border-blue-500 transition-colors animate-studio-bob">
           <ArrowDown size={14} />
         </span>
       </button>

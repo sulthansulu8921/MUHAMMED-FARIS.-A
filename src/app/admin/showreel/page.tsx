@@ -8,7 +8,7 @@ import { Save, Film, CheckCircle2 } from 'lucide-react';
 export default function AdminShowreelPage() {
   const [showreel, setShowreel] = useState<Showreel | null>(null);
   const [loading, setLoading] = useState(false);
-  const [saved, setSaved] = useState(false);
+  const [savedAt, setSavedAt] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
@@ -36,8 +36,8 @@ export default function AdminShowreelPage() {
       }
 
       if (res.ok) {
-        setSaved(true);
-        setTimeout(() => setSaved(false), 3000);
+        setSavedAt(new Date().toLocaleTimeString());
+        setTimeout(() => setSavedAt(null), 5000);
       } else {
         const data = await res.json();
         setErrorMsg(data.message || 'Failed to update showreel');
@@ -64,9 +64,9 @@ export default function AdminShowreelPage() {
         </h1>
       </div>
 
-      {saved && (
+      {savedAt && (
         <div className="p-4 rounded-xl bg-emerald-950/60 border border-emerald-800 text-emerald-300 text-xs font-mono flex items-center gap-2">
-          <CheckCircle2 size={16} /> SHOWREEL UPDATED SUCCESSFULLY!
+          <CheckCircle2 size={16} /> SHOWREEL UPDATED & LIVE SITE REFRESHED AT {savedAt}
         </div>
       )}
 

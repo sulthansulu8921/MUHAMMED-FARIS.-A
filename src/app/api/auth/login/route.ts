@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { ADMIN_COOKIE_NAME, createSessionToken, validateAdminCredentials } from '@/lib/auth';
+import { getAdminAuthStore } from '@/lib/store';
 
 export async function POST(request: Request) {
   try {
@@ -15,7 +16,8 @@ export async function POST(request: Request) {
       );
     }
 
-    const { valid, normalizedEmail } = validateAdminCredentials(email, password);
+    const customAuth = await getAdminAuthStore();
+    const { valid, normalizedEmail } = validateAdminCredentials(email, password, customAuth);
 
     if (valid) {
       const token = await createSessionToken(normalizedEmail);
