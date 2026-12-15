@@ -1,0 +1,63 @@
+'use client';
+
+import React from 'react';
+import { Film, Sparkles, Palette, Image as ImageIcon, PenTool, Volume2 } from 'lucide-react';
+import { CreativeTool } from '@/lib/types';
+
+interface CreativeToolsSectionProps {
+  tools: CreativeTool[];
+}
+
+const iconMap: Record<string, React.ReactNode> = {
+  Film: <Film size={28} className="text-blue-400" />,
+  Sparkles: <Sparkles size={28} className="text-violet-400" />,
+  Palette: <Palette size={28} className="text-cyan-400" />,
+  Image: <ImageIcon size={28} className="text-blue-300" />,
+  PenTool: <PenTool size={28} className="text-amber-400" />,
+  Volume2: <Volume2 size={28} className="text-emerald-400" />,
+};
+
+export default function CreativeToolsSection({ tools }: CreativeToolsSectionProps) {
+  const publishedTools = tools.filter((t) => t.published);
+  if (publishedTools.length === 0) return null;
+
+  return (
+    <section className="py-16 sm:py-24 lg:py-28 bg-[#050505] relative overflow-hidden border-b border-zinc-900">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+          <div>
+            <span className="text-xs font-mono tracking-[0.3em] text-blue-500 uppercase block mb-3">
+              PRODUCTION ECOSYSTEM
+            </span>
+            <h2 className="font-syne font-black text-3xl md:text-5xl tracking-tight text-white uppercase">
+              CREATIVE TOOLS & SOFTWARE
+            </h2>
+          </div>
+          <p className="text-xs font-mono text-zinc-500 max-w-xs">
+            INDUSTRY-STANDARD CREATIVE SUITE
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
+          {publishedTools.map((tool) => (
+            <div
+              key={tool.id}
+              className="group p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-blue-500/60 transition-colors duration-150 flex flex-col items-center text-center"
+            >
+              <div className="w-14 h-14 rounded-xl bg-black border border-zinc-800 flex items-center justify-center mb-4 group-hover:border-blue-500/40 transition-colors duration-150">
+                {tool.iconName && iconMap[tool.iconName] ? iconMap[tool.iconName] : <Film size={28} className="text-blue-400" />}
+              </div>
+
+              <h3 className="font-syne font-bold text-sm text-white group-hover:text-blue-300 transition-colors mb-1">
+                {tool.name}
+              </h3>
+              <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
+                {tool.category}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
