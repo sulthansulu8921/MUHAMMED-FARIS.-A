@@ -52,7 +52,7 @@ export default function AboutSection({ profile }: AboutSectionProps) {
 
               <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 p-4 rounded-xl bg-black/75 border border-zinc-800/80">
                 <span className="text-[10px] font-mono text-blue-400 tracking-widest uppercase block">
-                  CREATIVE ARTIST & DIRECTOR
+                  CREATIVE ARTIST
                 </span>
                 <h4 className="font-syne font-bold text-base sm:text-lg text-white">{name}</h4>
               </div>

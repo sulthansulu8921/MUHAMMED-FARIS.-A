@@ -15,7 +15,7 @@ interface HeroSectionProps {
 export default function HeroSection({ settings, showreel, profile }: HeroSectionProps) {
   const videoSource = showreel?.active && showreel?.videoUrl ? showreel.videoUrl : '';
   const posterSource = showreel?.posterUrl || '';
-  const profileImg = profile?.profileImage || '/uploads/profile-faris.jpg';
+  const heroAvatarImg = '/uploads/hero-avatar.jpg';
   const artistName = settings?.heroHeading || profile?.name || 'MUHAMMED FARIS. A';
 
   return (
@@ -56,20 +56,18 @@ export default function HeroSection({ settings, showreel, profile }: HeroSection
           className="flex flex-col items-center gap-4 mb-6 animate-hero-enter"
           style={{ animationDelay: '0ms' }}
         >
-          {profileImg && (
-            <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full p-[2px] bg-gradient-to-tr from-blue-500 via-cyan-400 to-violet-500 shadow-[0_0_35px_rgba(59,130,246,0.35)] transition-transform duration-300 hover:scale-105">
-              <div className="relative w-full h-full rounded-full overflow-hidden bg-zinc-950">
-                <Image
-                  src={profileImg}
-                  alt={artistName}
-                  fill
-                  priority
-                  className="object-cover object-top"
-                  sizes="96px"
-                />
-              </div>
+          <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full p-[2px] bg-gradient-to-tr from-blue-500 via-cyan-400 to-violet-500 shadow-[0_0_35px_rgba(59,130,246,0.35)] transition-transform duration-300 hover:scale-105">
+            <div className="relative w-full h-full rounded-full overflow-hidden bg-zinc-950">
+              <Image
+                src={heroAvatarImg}
+                alt={artistName}
+                fill
+                priority
+                className="object-cover object-center scale-[1.02]"
+                sizes="96px"
+              />
             </div>
-          )}
+          </div>
 
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-900/85 border border-blue-500/30 text-xs font-mono tracking-widest text-zinc-200 shadow-lg">
             <Sparkles size={12} className="text-blue-400" />
