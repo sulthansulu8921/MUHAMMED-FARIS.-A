@@ -1,8 +1,19 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUp, Instagram, Youtube, Facebook, Linkedin, ExternalLink, Phone } from 'lucide-react';
+import {
+  ArrowUp,
+  Instagram,
+  Youtube,
+  Facebook,
+  Linkedin,
+  ExternalLink,
+  Phone,
+  Code2,
+  X,
+  ArrowUpRight,
+} from 'lucide-react';
 
 interface FooterProps {
   profile?: {
@@ -20,6 +31,17 @@ interface FooterProps {
 }
 
 export default function Footer({ profile }: FooterProps) {
+  const [devOpen, setDevOpen] = useState(false);
+
+  useEffect(() => {
+    if (!devOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDevOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [devOpen]);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -117,33 +139,22 @@ export default function Footer({ profile }: FooterProps) {
             © {currentYear} {profile?.name || 'MUHAMMED FARIS. A'} — ALL RIGHTS RESERVED
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 px-4 py-2 rounded-2xl sm:rounded-full bg-zinc-900/70 border border-zinc-800/80 text-center">
-            <span className="text-[10px] tracking-[0.18em] text-zinc-400 uppercase">
-              DESIGN INSPIRATION &amp; DEVELOPMENT
+          <button
+            type="button"
+            onClick={() => setDevOpen(true)}
+            aria-haspopup="dialog"
+            aria-expanded={devOpen}
+            className="group flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 px-4 py-2 rounded-2xl sm:rounded-full bg-zinc-900/75 border border-zinc-800/90 hover:border-blue-500/60 hover:bg-zinc-900 transition-all cursor-pointer text-center"
+          >
+            <Code2 size={12} className="text-blue-400 shrink-0" />
+            <span className="text-[10px] tracking-[0.18em] text-zinc-400 group-hover:text-zinc-200 uppercase transition-colors">
+              WEBSITE DESIGN &amp; DEVELOPMENT
             </span>
             <span className="text-zinc-700 hidden sm:inline">•</span>
-            <span className="text-white font-bold tracking-wider">
+            <span className="text-white font-bold tracking-wider group-hover:text-blue-400 transition-colors underline decoration-blue-500/40 underline-offset-4">
               © 2026 SULTHAN.DEV
             </span>
-            <a
-              href="https://www.instagram.com/sulthxncodez/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-blue-400 hover:text-blue-300 transition-colors"
-              aria-label="Developer Instagram"
-            >
-              <Instagram size={12} />
-              <span>@sulthxncodez</span>
-            </a>
-            <a
-              href="tel:+918921624007"
-              className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white transition-colors"
-              aria-label="Developer Phone"
-            >
-              <Phone size={12} className="text-blue-400" />
-              <span>8921624007</span>
-            </a>
-          </div>
+          </button>
 
           <button
             type="button"
@@ -157,6 +168,92 @@ export default function Footer({ profile }: FooterProps) {
           </button>
         </div>
       </div>
+
+      {devOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="SULTHAN.DEV Developer Info"
+          onClick={() => setDevOpen(false)}
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-2xl bg-[#0D1017] border border-zinc-800 shadow-2xl p-6 sm:p-7 relative animate-modal-pop"
+          >
+            <button
+              type="button"
+              onClick={() => setDevOpen(false)}
+              aria-label="Close developer card"
+              className="absolute top-4 right-4 p-2 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors"
+            >
+              <X size={16} />
+            </button>
+
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-[10px] font-mono tracking-[0.2em] text-blue-400 uppercase mb-4">
+              <Code2 size={12} />
+              <span>WEBSITE DESIGN &amp; DEVELOPMENT</span>
+            </div>
+
+            <h3 className="font-syne font-black text-2xl sm:text-3xl tracking-tight text-white mb-2">
+              SULTHAN<span className="text-blue-500">.DEV</span>
+            </h3>
+
+            <p className="text-sm text-zinc-400 leading-relaxed mb-6">
+              Custom website designing, interactive UI/UX architecture, portfolio experiences, and full-stack web development.
+            </p>
+
+            <div className="space-y-3">
+              <a
+                href="https://www.instagram.com/sulthxncodez/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-900/90 border border-zinc-800 hover:border-blue-500/60 transition-colors group"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 rounded-lg bg-blue-500/10 text-blue-400">
+                    <Instagram size={18} />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-mono tracking-widest text-zinc-500 uppercase block">
+                      INSTAGRAM
+                    </span>
+                    <span className="text-sm font-semibold text-white group-hover:text-blue-400 transition-colors">
+                      @sulthxncodez
+                    </span>
+                  </div>
+                </div>
+                <ArrowUpRight size={16} className="text-zinc-500 group-hover:text-blue-400 transition-colors" />
+              </a>
+
+              <a
+                href="tel:+918921624007"
+                className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-900/90 border border-zinc-800 hover:border-blue-500/60 transition-colors group"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 rounded-lg bg-blue-500/10 text-blue-400">
+                    <Phone size={18} />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-mono tracking-widest text-zinc-500 uppercase block">
+                      MOBILE NUMBER
+                    </span>
+                    <span className="text-sm font-semibold text-white group-hover:text-blue-400 transition-colors">
+                      8921624007
+                    </span>
+                  </div>
+                </div>
+                <ArrowUpRight size={16} className="text-zinc-500 group-hover:text-blue-400 transition-colors" />
+              </a>
+            </div>
+
+            <div className="mt-5 pt-4 border-t border-zinc-800/80 flex items-center justify-between text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
+              <span>© 2026 SULTHAN.DEV</span>
+              <span>WEB STUDIO</span>
+            </div>
+          </div>
+        </div>
+      )}
     </footer>
   );
 }
