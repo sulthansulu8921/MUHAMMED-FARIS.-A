@@ -39,7 +39,7 @@ export default function FeaturedWorkSection({
             <span className="text-xs font-mono tracking-[0.3em] text-blue-500 uppercase block mb-3">
               02 — SELECTED WORK
             </span>
-            <h2 className="font-syne font-black text-4xl md:text-7xl tracking-tight text-white uppercase">
+            <h2 className="font-syne font-black text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-white uppercase">
               {featuredOnly ? 'SELECTED PROJECTS' : 'PORTFOLIO ARCHIVE'}
             </h2>
           </div>

@@ -44,13 +44,13 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-4">
           <Link href="/" className="group flex items-center gap-1 shrink-0">
-            <span className="font-syne font-black text-2xl md:text-3xl tracking-tighter text-white group-hover:text-blue-400 transition-colors">
+            <span className="font-syne font-black text-3xl md:text-4xl tracking-tight text-white group-hover:text-blue-400 transition-colors">
               MF<span className="text-blue-500">.</span>
             </span>
           </Link>
 
           {/* Tablet & Laptop Navigation */}
-          <nav className="hidden md:flex items-center gap-4 lg:gap-8 text-[11px] lg:text-xs font-semibold tracking-[0.18em] text-zinc-400">
+          <nav className="hidden md:flex items-center gap-5 lg:gap-8 text-xs lg:text-sm font-semibold tracking-[0.16em] text-zinc-300">
             {navLinks.map((link) => (
               <Link
                 key={link.name}

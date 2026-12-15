@@ -61,11 +61,11 @@ export default function AboutSection({ profile }: AboutSectionProps) {
               04 — ABOUT ME
             </span>
 
-            <h2 className="font-syne font-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight text-white uppercase mb-6 sm:mb-8 leading-[1.05]">
+            <h2 className="font-syne font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-white uppercase mb-6 sm:mb-8 leading-[0.95]">
               VISUAL CREATOR. STORYTELLER. PERFECTIONIST.
             </h2>
 
-            <p className="text-base md:text-xl text-zinc-300 font-light leading-relaxed mb-8">
+            <p className="text-lg md:text-2xl text-zinc-200 font-normal leading-relaxed mb-8">
               {bioText}
             </p>
 

@@ -38,7 +38,7 @@ export default function ProcessSection() {
           <span className="text-xs font-mono tracking-[0.3em] text-blue-500 uppercase block mb-3">
             METHODOLOGY
           </span>
-          <h2 className="font-syne font-black text-4xl md:text-6xl tracking-tight text-white uppercase">
+          <h2 className="font-syne font-black text-5xl sm:text-6xl md:text-7xl tracking-tight text-white uppercase">
             CREATIVE PROCESS
           </h2>
         </div>
@@ -57,10 +57,10 @@ export default function ProcessSection() {
               </div>
 
               <div>
-                <h3 className="font-syne font-extrabold text-xl text-white tracking-tight uppercase mb-3 group-hover:text-blue-300 transition-colors">
+                <h3 className="font-syne font-extrabold text-2xl sm:text-3xl text-white tracking-tight uppercase mb-3 group-hover:text-blue-300 transition-colors">
                   {step.title}
                 </h3>
-                <p className="text-xs text-zinc-400 font-light leading-relaxed">
+                <p className="text-sm text-zinc-300 font-normal leading-relaxed">
                   {step.description}
                 </p>
               </div>

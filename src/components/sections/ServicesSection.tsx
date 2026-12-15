@@ -23,7 +23,7 @@ export default function ServicesSection({ services }: ServicesSectionProps) {
             <span className="text-xs font-mono tracking-[0.3em] text-blue-500 uppercase block mb-3">
               EXPERTISE & CAPABILITIES
             </span>
-            <h2 className="font-syne font-black text-4xl md:text-6xl tracking-tight text-white uppercase">
+            <h2 className="font-syne font-black text-5xl sm:text-6xl md:text-7xl tracking-tight text-white uppercase">
               WHAT I DO
             </h2>
           </div>
@@ -52,10 +52,10 @@ export default function ServicesSection({ services }: ServicesSectionProps) {
                   </span>
 
                   <div>
-                    <h3 className="font-syne font-extrabold text-2xl sm:text-4xl md:text-5xl text-zinc-300 group-hover:text-white transition-colors duration-150 tracking-tight">
+                    <h3 className="font-syne font-extrabold text-3xl sm:text-5xl md:text-6xl text-zinc-200 group-hover:text-white transition-colors duration-150 tracking-tight">
                       {service.title}
                     </h3>
-                    <p className="text-xs md:text-sm text-zinc-500 group-hover:text-zinc-300 transition-colors duration-150 mt-2 max-w-xl font-light">
+                    <p className="text-sm sm:text-base text-zinc-400 group-hover:text-zinc-200 transition-colors duration-150 mt-2 max-w-2xl font-normal">
                       {service.description}
                     </p>
                   </div>

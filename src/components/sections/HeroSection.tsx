@@ -43,11 +43,11 @@ export default function HeroSection({ settings, showreel }: HeroSectionProps) {
           <span>{settings?.heroHeading || 'MUHAMMED FARIS. A'}</span>
         </div>
 
-        <h1 className="font-syne font-black text-4xl sm:text-5xl md:text-7xl lg:text-8xl tracking-tighter text-white uppercase max-w-5xl leading-[0.95] mb-6 drop-shadow-2xl">
+        <h1 className="font-syne font-black text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] xl:text-[8.5rem] tracking-tight text-white uppercase max-w-6xl leading-[0.9] mb-6 drop-shadow-2xl">
           {settings?.heroStatement || 'I CREATE VISUALS THAT TELL STORIES.'}
         </h1>
 
-        <div className="flex flex-wrap justify-center items-center gap-x-3 sm:gap-x-4 gap-y-2 text-[11px] sm:text-xs md:text-sm font-bold tracking-[0.2em] sm:tracking-[0.25em] text-blue-400 uppercase mb-6">
+        <div className="flex flex-wrap justify-center items-center gap-x-3 sm:gap-x-4 gap-y-2 text-xs sm:text-sm md:text-base font-bold tracking-[0.2em] sm:tracking-[0.25em] text-blue-400 uppercase mb-6">
           {(settings?.heroSubheading || 'VFX ARTIST · GRAPHIC DESIGNER · VIDEOGRAPHER · VIDEO EDITOR')
             .split(/[·•]/)
             .map((role) => role.trim())
@@ -60,7 +60,7 @@ export default function HeroSection({ settings, showreel }: HeroSectionProps) {
             ))}
         </div>
 
-        <p className="text-sm sm:text-base md:text-lg text-zinc-400 max-w-2xl font-light mb-10 leading-relaxed">
+        <p className="text-base sm:text-lg md:text-xl text-zinc-300 max-w-2xl font-normal mb-10 leading-relaxed">
           {settings?.heroSecondaryText || 'Transforming ideas, footage and imagination into powerful visual experiences.'}
         </p>
 

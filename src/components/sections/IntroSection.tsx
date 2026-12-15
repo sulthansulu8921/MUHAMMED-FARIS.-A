@@ -21,11 +21,11 @@ export default function IntroSection({ settings }: IntroSectionProps) {
           <span>01 — INTRODUCTION</span>
         </div>
 
-        <h2 className="font-syne font-black text-3xl md:text-6xl tracking-tight text-white uppercase max-w-4xl mb-10 leading-tight">
+        <h2 className="font-syne font-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-white uppercase max-w-5xl mb-10 leading-[0.95]">
           {heading}
         </h2>
 
-        <p className="max-w-4xl text-lg md:text-3xl font-light text-zinc-300 leading-relaxed">
+        <p className="max-w-4xl text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal text-zinc-200 leading-snug">
           {introCopy}
         </p>
       </div>

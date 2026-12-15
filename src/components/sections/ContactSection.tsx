@@ -113,10 +113,10 @@ export default function ContactSection({ profile, settings }: ContactSectionProp
               <span className="text-xs font-mono tracking-[0.3em] text-blue-500 uppercase block mb-3">
                 GET IN TOUCH
               </span>
-              <h2 className="font-syne font-black text-3xl sm:text-5xl lg:text-6xl tracking-tight text-white uppercase mb-6 leading-tight">
+              <h2 className="font-syne font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-white uppercase mb-6 leading-[0.95]">
                 {settings?.contactHeading || "LET'S CREATE SOMETHING UNFORGETTABLE."}
               </h2>
-              <p className="text-zinc-400 text-sm md:text-base font-light leading-relaxed mb-8">
+              <p className="text-zinc-300 text-base md:text-lg font-normal leading-relaxed mb-8">
                 {settings?.contactSubheading || "Have an idea, project or story? Let's turn it into something visual."}
               </p>
 

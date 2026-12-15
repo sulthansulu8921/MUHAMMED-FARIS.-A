@@ -9,7 +9,7 @@
   --text-secondary: #A0A0A0;
   --accent-blue: #3B82F6;
   --accent-cyan: #00F0FF;
-  --font-display: 'Outfit', sans-serif;
+  --font-display: 'Barlow Condensed', sans-serif;
   --font-sans: 'Plus Jakarta Sans', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
@@ -63,10 +63,12 @@ body {
 
 .font-syne {
   font-family: var(--font-display), system-ui, sans-serif;
+  letter-spacing: 0.015em;
 }
 
 .font-cinzel {
   font-family: var(--font-display), system-ui, sans-serif;
+  letter-spacing: 0.015em;
 }
 
 .glow-accent {

@@ -29,7 +29,7 @@ export default function CreativeToolsSection({ tools }: CreativeToolsSectionProp
             <span className="text-xs font-mono tracking-[0.3em] text-blue-500 uppercase block mb-3">
               PRODUCTION ECOSYSTEM
             </span>
-            <h2 className="font-syne font-black text-3xl md:text-5xl tracking-tight text-white uppercase">
+            <h2 className="font-syne font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-white uppercase">
               CREATIVE TOOLS & SOFTWARE
             </h2>
           </div>
@@ -48,10 +48,10 @@ export default function CreativeToolsSection({ tools }: CreativeToolsSectionProp
                 {tool.iconName && iconMap[tool.iconName] ? iconMap[tool.iconName] : <Film size={28} className="text-blue-400" />}
               </div>
 
-              <h3 className="font-syne font-bold text-sm text-white group-hover:text-blue-300 transition-colors mb-1">
+              <h3 className="font-syne font-bold text-lg sm:text-xl text-white group-hover:text-blue-300 transition-colors mb-1">
                 {tool.name}
               </h3>
-              <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
+              <span className="text-xs font-mono text-zinc-400 uppercase tracking-wider">
                 {tool.category}
               </span>
             </div>
