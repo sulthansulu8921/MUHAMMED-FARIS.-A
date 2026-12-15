@@ -19,6 +19,7 @@ import {
   Quote,
   Menu,
   X,
+  Database,
 } from 'lucide-react';
 
 const menuItems = [
@@ -33,6 +34,7 @@ const menuItems = [
   { name: 'Inquiries', href: '/admin/inquiries', icon: Inbox },
   { name: 'Media Library', href: '/admin/media', icon: FolderArchive },
   { name: 'Site Settings', href: '/admin/settings', icon: Settings },
+  { name: 'Setup & Backup', href: '/admin/setup', icon: Database },
 ];
 
 export default function AdminSidebar({ userEmail }: { userEmail?: string }) {

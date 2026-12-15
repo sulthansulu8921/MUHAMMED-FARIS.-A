@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import MediaUploader from '@/components/admin/MediaUploader';
 import { Project } from '@/lib/types';
+import { parseVideoLink } from '@/lib/media-links';
 import { Save, Trash2, ArrowLeft, Plus, X } from 'lucide-react';
 import Link from 'next/link';
 
@@ -407,9 +408,16 @@ export default function ProjectForm({ initialData }: ProjectFormProps) {
           />
 
           <MediaUploader
-            label="MAIN PROJECT VIDEO (MP4 / MOV)"
+            label="MAIN PROJECT VIDEO (INSTAGRAM / YOUTUBE / VIMEO / MP4)"
             value={formData.videoUrl || ''}
-            onChange={(url) => setFormData({ ...formData, videoUrl: url })}
+            onChange={(url) => {
+              const parsed = parseVideoLink(url);
+              setFormData((prev) => ({
+                ...prev,
+                videoUrl: url,
+                thumbnail: prev.thumbnail || parsed.thumbnailUrl || '',
+              }));
+            }}
             isVideo
           />
 

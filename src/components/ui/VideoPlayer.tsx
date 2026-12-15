@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
-import { Play, Pause, Volume2, VolumeX, Maximize, RotateCcw } from 'lucide-react';
-import Image from 'next/image';
+import { Play, Pause, Volume2, VolumeX, Maximize, ExternalLink } from 'lucide-react';
+import { parseVideoLink } from '@/lib/media-links';
 
 interface VideoPlayerProps {
   src: string;
@@ -25,6 +25,8 @@ export default function VideoPlayer({
   className = '',
   onEnded,
 }: VideoPlayerProps) {
+  const parsed = parseVideoLink(src, autoPlay);
+
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(autoPlay);
@@ -49,6 +51,34 @@ export default function VideoPlayer({
     video.addEventListener('timeupdate', handleTimeUpdate);
     return () => video.removeEventListener('timeupdate', handleTimeUpdate);
   }, []);
+
+  if (parsed.embedUrl) {
+    return (
+      <div
+        className={`relative overflow-hidden bg-black rounded-2xl border border-zinc-800 shadow-2xl ${className}`}
+      >
+        <iframe
+          src={parsed.embedUrl}
+          title={`${parsed.provider} video player`}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          allowFullScreen
+          className="w-full h-full border-0"
+        />
+
+        {parsed.provider === 'instagram' && (
+          <a
+            href={parsed.externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute top-3 right-3 px-3 py-1.5 rounded-full bg-black/80 hover:bg-blue-600 border border-zinc-700 text-[10px] font-mono text-white flex items-center gap-1.5 transition-colors z-10"
+          >
+            <span>OPEN INSTAGRAM</span>
+            <ExternalLink size={11} />
+          </a>
+        )}
+      </div>
+    );
+  }
 
   const togglePlay = () => {
     if (!videoRef.current) return;
@@ -96,7 +126,6 @@ export default function VideoPlayer({
       className={`relative group overflow-hidden bg-black rounded-2xl border border-zinc-800 shadow-2xl ${className}`}
       onMouseEnter={() => setShowControls(true)}
       onMouseLeave={() => isPlaying && setShowControls(false)}
-      data-cursor="PLAY"
     >
       <video
         ref={videoRef}
@@ -116,42 +145,39 @@ export default function VideoPlayer({
         className="w-full h-full object-cover cursor-pointer"
       />
 
-      {/* Play Overlay Big Button */}
       {!isPlaying && (
-        <div 
+        <div
           onClick={togglePlay}
-          className="absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-[2px] transition-opacity duration-300 cursor-pointer"
+          className="absolute inset-0 flex items-center justify-center bg-black/40 transition-opacity duration-200 cursor-pointer"
         >
-          <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-blue-600/90 text-white flex items-center justify-center pl-1 shadow-2xl hover:scale-110 transition-transform duration-300 border border-white/20">
+          <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-blue-600/90 text-white flex items-center justify-center pl-1 shadow-2xl hover:scale-105 transition-transform duration-200 border border-white/20">
             <Play size={36} fill="white" />
           </div>
         </div>
       )}
 
-      {/* Custom Control Bar */}
       {controls && (
         <div
-          className={`absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-4 md:p-6 transition-opacity duration-300 flex flex-col gap-2 ${
+          className={`absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-4 md:p-6 transition-opacity duration-200 flex flex-col gap-2 ${
             showControls || !isPlaying ? 'opacity-100' : 'opacity-0'
           }`}
         >
-          {/* Progress Slider */}
           <input
             type="range"
             min="0"
             max="100"
             value={progress || 0}
             onChange={handleSeek}
-            className="w-full h-1 bg-zinc-800 accent-blue-500 rounded-lg cursor-pointer transition-all hover:h-2"
+            className="w-full h-1 bg-zinc-800 accent-blue-500 rounded-lg cursor-pointer"
           />
 
           <div className="flex items-center justify-between text-white text-xs font-mono mt-1">
             <div className="flex items-center gap-4">
-              <button onClick={togglePlay} className="hover:text-blue-400 transition-colors p-1" data-cursor="BUTTON">
+              <button type="button" onClick={togglePlay} className="hover:text-blue-400 transition-colors p-1">
                 {isPlaying ? <Pause size={18} /> : <Play size={18} />}
               </button>
 
-              <button onClick={toggleMute} className="hover:text-blue-400 transition-colors p-1" data-cursor="BUTTON">
+              <button type="button" onClick={toggleMute} className="hover:text-blue-400 transition-colors p-1">
                 {isMuted ? <VolumeX size={18} /> : <Volume2 size={18} />}
               </button>
 
@@ -160,7 +186,7 @@ export default function VideoPlayer({
               </span>
             </div>
 
-            <button onClick={toggleFullscreen} className="hover:text-blue-400 transition-colors p-1" data-cursor="BUTTON">
+            <button type="button" onClick={toggleFullscreen} className="hover:text-blue-400 transition-colors p-1">
               <Maximize size={18} />
             </button>
           </div>

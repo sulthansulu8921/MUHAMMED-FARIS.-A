@@ -1,14 +1,20 @@
 import { NextResponse } from 'next/server';
-import { readDB } from '@/lib/store';
+import { getStorageStatus, readDBAsync } from '@/lib/store';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
-    const db = readDB();
+    const [db, storage] = await Promise.all([readDBAsync(), getStorageStatus()]);
     return NextResponse.json({
       status: 'ok',
       timestamp: new Date().toISOString(),
+      storage,
+      auth: {
+        customAdminEmailSet: Boolean(process.env.ADMIN_EMAIL),
+        customAdminPasswordSet: Boolean(process.env.ADMIN_PASSWORD),
+        customSessionSecretSet: Boolean(process.env.ADMIN_SESSION_SECRET),
+      },
       counts: {
         projects: db.projects.length,
         services: db.services.length,

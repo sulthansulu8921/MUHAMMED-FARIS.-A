@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import VideoPlayer from '@/components/ui/VideoPlayer';
+import { parseVideoLink } from '@/lib/media-links';
 import { getProjectBySlugStore, getProjectsStore, getProfileStore } from '@/lib/store';
 import { ArrowLeft, ArrowUpRight, Sparkles, Film, Tag } from 'lucide-react';
 import { Metadata } from 'next';
@@ -101,7 +102,11 @@ export default async function ProjectDetailPage({ params }: Props) {
               <VideoPlayer
                 src={project.videoUrl}
                 poster={project.thumbnail || undefined}
-                className="aspect-[16/9] w-full max-h-[75vh]"
+                className={
+                  parseVideoLink(project.videoUrl).provider === 'instagram'
+                    ? 'aspect-[4/5] w-full max-w-lg mx-auto min-h-[540px]'
+                    : 'aspect-[16/9] w-full max-h-[75vh]'
+                }
               />
             ) : project.thumbnail ? (
               <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 shadow-2xl">

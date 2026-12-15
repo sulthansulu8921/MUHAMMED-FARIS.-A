@@ -4,6 +4,7 @@ import React, { useState, useRef } from 'react';
 import { UploadCloud, Trash2, RefreshCw, Link2, FolderOpen } from 'lucide-react';
 import Image from 'next/image';
 import { MediaFile } from '@/lib/types';
+import { parseVideoLink } from '@/lib/media-links';
 
 interface MediaUploaderProps {
   value: string;
@@ -25,7 +26,7 @@ export default function MediaUploader({
   const [dragOver, setDragOver] = useState(false);
   const [error, setError] = useState('');
   const [urlInput, setUrlInput] = useState('');
-  const [showUrlMode, setShowUrlMode] = useState(false);
+  const [showUrlMode, setShowUrlMode] = useState(isVideo);
   const [showLibrary, setShowLibrary] = useState(false);
   const [libraryItems, setLibraryItems] = useState<MediaFile[]>([]);
   const [loadingLibrary, setLoadingLibrary] = useState(false);
@@ -100,9 +101,10 @@ export default function MediaUploader({
     if (!trimmed) return;
     onChange(trimmed);
     setUrlInput('');
-    setShowUrlMode(false);
     setError('');
   };
+
+  const parsedEmbed = value ? parseVideoLink(value, false) : null;
 
   return (
     <div className="flex flex-col gap-2">
@@ -117,7 +119,7 @@ export default function MediaUploader({
             onClick={() => setShowUrlMode(!showUrlMode)}
             className="text-[10px] font-mono text-zinc-400 hover:text-blue-400 flex items-center gap-1 transition-colors"
           >
-            <Link2 size={12} /> {showUrlMode ? 'HIDE URL' : 'PASTE URL'}
+            <Link2 size={12} /> {showUrlMode ? 'HIDE LINK BOX' : 'PASTE LINK'}
           </button>
           <button
             type="button"
@@ -132,18 +134,28 @@ export default function MediaUploader({
       {showUrlMode && (
         <div className="flex gap-2">
           <input
-            type="text"
+            type="url"
             value={urlInput}
             onChange={(e) => setUrlInput(e.target.value)}
-            placeholder="https://... or /uploads/..."
-            className="flex-1 px-3 py-2 rounded-lg bg-black border border-zinc-800 text-xs font-mono text-white focus:outline-none focus:border-blue-500"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                applyExternalUrl();
+              }
+            }}
+            placeholder={
+              isVideo
+                ? 'Paste Instagram Reel, YouTube, Vimeo, or MP4 link...'
+                : 'Paste image URL (https://... or /uploads/...)'
+            }
+            className="flex-1 px-3 py-2.5 rounded-lg bg-black border border-zinc-800 text-xs font-mono text-white focus:outline-none focus:border-blue-500"
           />
           <button
             type="button"
             onClick={applyExternalUrl}
-            className="px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold uppercase"
+            className="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold uppercase shrink-0"
           >
-            USE
+            APPLY
           </button>
         </div>
       )}
@@ -204,7 +216,15 @@ export default function MediaUploader({
       {value ? (
         <div className="relative rounded-xl border border-zinc-800 bg-black overflow-hidden p-3 flex flex-col gap-3">
           <div className="relative w-full aspect-video rounded-lg overflow-hidden bg-zinc-900 flex items-center justify-center">
-            {isVideo || /\.(mp4|mov|webm)$/i.test(value) ? (
+            {parsedEmbed?.embedUrl ? (
+              <iframe
+                src={parsedEmbed.embedUrl}
+                title="Embedded Video Preview"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="w-full h-full border-0"
+              />
+            ) : isVideo || /\.(mp4|mov|webm)$/i.test(value) ? (
               <video src={value} controls className="w-full h-full object-cover" />
             ) : (
               <Image src={value} alt="Uploaded preview" fill className="object-contain" />
@@ -213,7 +233,7 @@ export default function MediaUploader({
 
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-mono text-zinc-400 truncate max-w-xs">{value}</span>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
@@ -241,7 +261,7 @@ export default function MediaUploader({
           onDragLeave={() => setDragOver(false)}
           onDrop={handleDrop}
           onClick={() => fileInputRef.current?.click()}
-          className={`border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer transition-all ${
+          className={`border-2 border-dashed rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer transition-all ${
             dragOver
               ? 'border-blue-500 bg-blue-950/20'
               : 'border-zinc-800 hover:border-zinc-700 bg-zinc-900/40'
@@ -260,15 +280,16 @@ export default function MediaUploader({
             </div>
           ) : (
             <>
-              <div className="w-12 h-12 rounded-full bg-zinc-800 text-blue-400 flex items-center justify-center mb-3">
-                <UploadCloud size={24} />
+              <div className="w-10 h-10 rounded-full bg-zinc-800 text-blue-400 flex items-center justify-center mb-2">
+                <UploadCloud size={20} />
               </div>
               <h4 className="font-syne font-bold text-sm text-white mb-1">
-                DROP YOUR {isVideo ? 'VIDEO' : 'MEDIA'} HERE
+                {isVideo ? 'PASTE LINK ABOVE OR DROP VIDEO FILE' : 'DROP MEDIA OR PASTE LINK'}
               </h4>
-              <p className="text-xs font-mono text-zinc-500 mb-3">OR BROWSE FILES</p>
-              <span className="text-[10px] font-mono text-zinc-600 uppercase">
-                {isVideo ? 'MP4, MOV, WEBM SUPPORTED (MAX 50MB)' : 'PNG, JPG, WEBP, SVG, MP4 SUPPORTED (MAX 50MB)'}
+              <span className="text-[10px] font-mono text-zinc-500 uppercase">
+                {isVideo
+                  ? 'INSTAGRAM REEL · YOUTUBE · VIMEO · MP4'
+                  : 'PNG, JPG, WEBP, GIF OR IMAGE URL'}
               </span>
             </>
           )}

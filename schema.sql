@@ -3,6 +3,13 @@
 -- Enable UUID Extension
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 
+-- Unified CMS Store Table (recommended for instant sync with Studio CMS)
+CREATE TABLE IF NOT EXISTS cms_store (
+  id TEXT PRIMARY KEY,
+  data JSONB NOT NULL DEFAULT '{}'::jsonb,
+  updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
 -- Profiles Table
 CREATE TABLE IF NOT EXISTS profiles (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -76,6 +83,19 @@ CREATE TABLE IF NOT EXISTS gallery (
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
+-- Videography Table
+CREATE TABLE IF NOT EXISTS videography (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  title TEXT NOT NULL,
+  category TEXT NOT NULL,
+  image_url TEXT NOT NULL,
+  video_url TEXT,
+  location TEXT,
+  year TEXT NOT NULL,
+  sort_order INT DEFAULT 0,
+  published BOOLEAN DEFAULT true
+);
+
 -- Creative Tools Table
 CREATE TABLE IF NOT EXISTS creative_tools (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -124,29 +144,7 @@ CREATE TABLE IF NOT EXISTS site_settings (
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
--- Row Level Security (RLS)
-ALTER TABLE profiles ENABLE ROW LEVEL SECURITY;
-ALTER TABLE projects ENABLE ROW LEVEL SECURITY;
-ALTER TABLE showreel ENABLE ROW LEVEL SECURITY;
-ALTER TABLE services ENABLE ROW LEVEL SECURITY;
-ALTER TABLE gallery ENABLE ROW LEVEL SECURITY;
-ALTER TABLE creative_tools ENABLE ROW LEVEL SECURITY;
-ALTER TABLE testimonials ENABLE ROW LEVEL SECURITY;
-ALTER TABLE inquiries ENABLE ROW LEVEL SECURITY;
-ALTER TABLE site_settings ENABLE ROW LEVEL SECURITY;
-
--- Public read access policies
-CREATE POLICY "Public Read Access Projects" ON projects FOR SELECT USING (true);
-CREATE POLICY "Public Read Access Showreel" ON showreel FOR SELECT USING (true);
-CREATE POLICY "Public Read Access Services" ON services FOR SELECT USING (true);
-CREATE POLICY "Public Read Access Gallery" ON gallery FOR SELECT USING (true);
-CREATE POLICY "Public Read Access Tools" ON creative_tools FOR SELECT USING (true);
-CREATE POLICY "Public Read Access Testimonials" ON testimonials FOR SELECT USING (true);
-CREATE POLICY "Public Read Access Profile" ON profiles FOR SELECT USING (true);
-CREATE POLICY "Public Read Access Settings" ON site_settings FOR SELECT USING (true);
-
--- Public insert policy for Inquiries (Contact Form)
-CREATE POLICY "Public Insert Inquiries" ON inquiries FOR INSERT WITH CHECK (true);
-
--- Storage bucket setup statement
--- INSERT INTO storage.buckets (id, name, public) VALUES ('portfolio-media', 'portfolio-media', true);
+-- Storage bucket setup (run in Supabase SQL Editor)
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('portfolio-media', 'portfolio-media', true)
+ON CONFLICT (id) DO NOTHING;

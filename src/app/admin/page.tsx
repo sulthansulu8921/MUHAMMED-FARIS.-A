@@ -1,12 +1,34 @@
 import React from 'react';
 import Link from 'next/link';
-import { 
-  getProjectsStore, getShowreelStore, getGalleryStore, 
-  getInquiriesStore, readDB 
+import {
+  getProjectsStore,
+  getShowreelStore,
+  getGalleryStore,
+  getInquiriesStore,
+  getServicesStore,
+  getToolsStore,
+  getTestimonialsStore,
+  getVideographyStore,
+  getMediaFilesStore,
+  getStorageStatus,
 } from '@/lib/store';
-import { 
-  FolderKanban, CheckCircle2, FileText, Film, Image as ImageIcon, 
-  Inbox, ArrowUpRight, Plus, Eye 
+import {
+  FolderKanban,
+  CheckCircle2,
+  FileText,
+  Film,
+  Image as ImageIcon,
+  Inbox,
+  Plus,
+  Eye,
+  Layers,
+  PenTool,
+  Camera,
+  Quote,
+  FolderArchive,
+  Settings,
+  Database,
+  AlertTriangle,
 } from 'lucide-react';
 import { getAdminSession } from '@/lib/auth';
 import { redirect } from 'next/navigation';
@@ -19,10 +41,29 @@ export default async function AdminDashboardPage() {
     redirect('/admin/login');
   }
 
-  const projects = await getProjectsStore();
-  const showreel = await getShowreelStore();
-  const gallery = await getGalleryStore();
-  const inquiries = await getInquiriesStore();
+  const [
+    projects,
+    showreel,
+    gallery,
+    inquiries,
+    services,
+    tools,
+    testimonials,
+    videography,
+    media,
+    storage,
+  ] = await Promise.all([
+    getProjectsStore(),
+    getShowreelStore(),
+    getGalleryStore(),
+    getInquiriesStore(),
+    getServicesStore(),
+    getToolsStore(),
+    getTestimonialsStore(),
+    getVideographyStore(),
+    getMediaFilesStore(),
+    getStorageStatus(),
+  ]);
 
   const totalProjects = projects.length;
   const publishedProjects = projects.filter((p) => p.published).length;
@@ -30,8 +71,21 @@ export default async function AdminDashboardPage() {
   const graphicWorksCount = gallery.length;
   const newInquiriesCount = inquiries.filter((i) => i.status === 'NEW').length;
 
+  const quickModules = [
+    { name: 'Projects', count: `${totalProjects} items`, href: '/admin/projects', icon: FolderKanban },
+    { name: 'Showreel', count: showreel.active ? 'Active' : 'Inactive', href: '/admin/showreel', icon: Film },
+    { name: 'Graphic Gallery', count: `${gallery.length} items`, href: '/admin/gallery', icon: ImageIcon },
+    { name: 'Videography', count: `${videography.length} items`, href: '/admin/videography', icon: Camera },
+    { name: 'Services', count: `${services.length} items`, href: '/admin/services', icon: Layers },
+    { name: 'Creative Tools', count: `${tools.length} items`, href: '/admin/tools', icon: PenTool },
+    { name: 'Testimonials', count: `${testimonials.length} items`, href: '/admin/testimonials', icon: Quote },
+    { name: 'Inquiries', count: `${inquiries.length} total`, href: '/admin/inquiries', icon: Inbox },
+    { name: 'Media Library', count: `${media.length} files`, href: '/admin/media', icon: FolderArchive },
+    { name: 'Site Settings', count: 'Profile & SEO', href: '/admin/settings', icon: Settings },
+  ];
+
   return (
-    <div className="p-8 md:p-12 max-w-7xl w-full mx-auto space-y-10">
+    <div className="p-6 md:p-12 max-w-7xl w-full mx-auto space-y-10">
       {/* Top Welcome Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-800 pb-8">
         <div>
@@ -43,7 +97,23 @@ export default async function AdminDashboardPage() {
           </h1>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href="/admin/setup"
+            className={`px-4 py-2.5 rounded-xl border text-xs font-mono uppercase flex items-center gap-2 transition-colors ${
+              storage.mode === 'ephemeral'
+                ? 'bg-amber-950/50 border-amber-700 text-amber-300 hover:bg-amber-950'
+                : 'bg-emerald-950/40 border-emerald-800 text-emerald-300 hover:bg-emerald-950/70'
+            }`}
+          >
+            {storage.mode === 'ephemeral' ? <AlertTriangle size={14} /> : <Database size={14} />}
+            {storage.mode === 'supabase'
+              ? 'SUPABASE SYNCED'
+              : storage.mode === 'local'
+              ? 'LOCAL DISK DB'
+              : 'SETUP CLOUD DB'}
+          </Link>
+
           <Link
             href="/admin/projects/new"
             className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs tracking-wider uppercase flex items-center gap-2 shadow-lg shadow-blue-950/50 transition-colors"
@@ -114,9 +184,33 @@ export default async function AdminDashboardPage() {
         </div>
       </div>
 
+      {/* Quick Access CMS Modules */}
+      <div className="space-y-4">
+        <h2 className="font-syne font-bold text-xl text-white uppercase">CMS MODULES</h2>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          {quickModules.map((mod) => {
+            const Icon = mod.icon;
+            return (
+              <Link
+                key={mod.name}
+                href={mod.href}
+                className="p-4 rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-blue-500/60 transition-colors flex flex-col gap-3 group"
+              >
+                <div className="flex items-center justify-between">
+                  <Icon size={18} className="text-blue-400" />
+                  <span className="text-[10px] font-mono text-zinc-500">{mod.count}</span>
+                </div>
+                <span className="font-syne font-bold text-base text-white group-hover:text-blue-300 transition-colors">
+                  {mod.name}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Main Grid: Recent Projects & Inquiries */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Recent Projects Table */}
         <div className="lg:col-span-8 p-6 rounded-3xl bg-zinc-900/40 border border-zinc-800 flex flex-col justify-between">
           <div className="flex items-center justify-between mb-6">
             <h3 className="font-syne font-bold text-lg text-white">RECENT PROJECTS</h3>
@@ -150,7 +244,13 @@ export default async function AdminDashboardPage() {
                       <td className="py-3.5 text-blue-400">{project.category}</td>
                       <td className="py-3.5">{project.year}</td>
                       <td className="py-3.5">
-                        <span className={`px-2 py-0.5 rounded text-[10px] ${project.published ? 'bg-emerald-950 text-emerald-400 border border-emerald-800' : 'bg-zinc-800 text-zinc-400'}`}>
+                        <span
+                          className={`px-2 py-0.5 rounded text-[10px] ${
+                            project.published
+                              ? 'bg-emerald-950 text-emerald-400 border border-emerald-800'
+                              : 'bg-zinc-800 text-zinc-400'
+                          }`}
+                        >
                           {project.published ? 'PUBLISHED' : 'DRAFT'}
                         </span>
                       </td>
@@ -170,7 +270,6 @@ export default async function AdminDashboardPage() {
           </div>
         </div>
 
-        {/* Recent Inquiries Feed */}
         <div className="lg:col-span-4 p-6 rounded-3xl bg-zinc-900/40 border border-zinc-800 flex flex-col justify-between">
           <div className="flex items-center justify-between mb-6">
             <h3 className="font-syne font-bold text-lg text-white">RECENT INQUIRIES</h3>

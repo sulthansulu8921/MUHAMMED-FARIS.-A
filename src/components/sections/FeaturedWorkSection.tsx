@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowUpRight, Play, Film } from 'lucide-react';
 import Image from 'next/image';
 import { Project } from '@/lib/types';
+import { parseVideoLink } from '@/lib/media-links';
 
 interface FeaturedWorkSectionProps {
   projects: Project[];
@@ -124,8 +125,13 @@ export default function FeaturedWorkSection({
                           sizes="(max-width: 768px) 100vw, 800px"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-zinc-900 text-zinc-600">
-                          <Film size={36} />
+                        <div className="w-full h-full flex flex-col items-center justify-center bg-[radial-gradient(circle_at_50%_35%,_rgba(59,130,246,0.18),_#0a0a0a_75%)] text-zinc-400 gap-2">
+                          <Film size={36} className="text-blue-400" />
+                          {project.videoUrl && (
+                            <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-blue-300">
+                              {parseVideoLink(project.videoUrl).provider.toUpperCase()} VIDEO
+                            </span>
+                          )}
                         </div>
                       )}
 

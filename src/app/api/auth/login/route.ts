@@ -19,9 +19,8 @@ export async function POST(request: Request) {
 
     if (valid) {
       const token = await createSessionToken(normalizedEmail);
-      const isHttps =
-        request.headers.get('x-forwarded-proto') === 'https' ||
-        request.url.startsWith('https://');
+      const forwardedProto = request.headers.get('x-forwarded-proto') || '';
+      const isHttps = forwardedProto.includes('https') || request.url.startsWith('https://');
 
       cookies().set(ADMIN_COOKIE_NAME, token, {
         httpOnly: true,

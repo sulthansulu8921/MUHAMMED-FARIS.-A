@@ -76,16 +76,17 @@ export default function AdminShowreelPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <MediaUploader
-            label="SHOWREEL VIDEO FILE (MP4 / MOV) *"
+            label="SHOWREEL VIDEO (MP4 / MOV / YOUTUBE / VIMEO)"
             value={showreel.videoUrl}
             onChange={(url) => setShowreel({ ...showreel, videoUrl: url })}
             isVideo
           />
 
           <MediaUploader
-            label="SHOWREEL POSTER IMAGE *"
+            label="SHOWREEL POSTER IMAGE"
             value={showreel.posterUrl}
             onChange={(url) => setShowreel({ ...showreel, posterUrl: url })}
+            accept="image/*"
           />
         </div>
 
