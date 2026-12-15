@@ -15,7 +15,7 @@ const config: Config = {
         border: '#222222',
         subtle: '#1A1A1A',
         accent: {
-          DEFAULT: '#3B82F6', // Electric blue
+          DEFAULT: '#3B82F6',
           cyan: '#00F0FF',
           violet: '#8B5CF6',
           silver: '#E2E8F0',
@@ -27,8 +27,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        display: ['var(--font-syne)', 'var(--font-cinzel)', 'sans-serif'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       animation: {
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
