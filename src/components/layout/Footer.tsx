@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowUp, Instagram, Youtube, Facebook, Linkedin, ExternalLink } from 'lucide-react';
+import { ArrowUp, Instagram, Youtube, Facebook, Linkedin, ExternalLink, Phone } from 'lucide-react';
 
 interface FooterProps {
   profile?: {
@@ -112,15 +112,43 @@ export default function Footer({ profile }: FooterProps) {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-zinc-500">
-          <div className="text-center sm:text-left">
+        <div className="pt-8 flex flex-col lg:flex-row items-center justify-between gap-6 text-[11px] font-mono text-zinc-500">
+          <div className="text-center lg:text-left">
             © {currentYear} {profile?.name || 'MUHAMMED FARIS. A'} — ALL RIGHTS RESERVED
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 px-4 py-2 rounded-2xl sm:rounded-full bg-zinc-900/70 border border-zinc-800/80 text-center">
+            <span className="text-[10px] tracking-[0.18em] text-zinc-400 uppercase">
+              DESIGN INSPIRATION &amp; DEVELOPMENT
+            </span>
+            <span className="text-zinc-700 hidden sm:inline">•</span>
+            <span className="text-white font-bold tracking-wider">
+              © 2026 SULTHAN.DEV
+            </span>
+            <a
+              href="https://www.instagram.com/sulthxncodez/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-blue-400 hover:text-blue-300 transition-colors"
+              aria-label="Developer Instagram"
+            >
+              <Instagram size={12} />
+              <span>@sulthxncodez</span>
+            </a>
+            <a
+              href="tel:+918921624007"
+              className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white transition-colors"
+              aria-label="Developer Phone"
+            >
+              <Phone size={12} className="text-blue-400" />
+              <span>8921624007</span>
+            </a>
           </div>
 
           <button
             type="button"
             onClick={scrollToTop}
-            className="flex items-center gap-2 hover:text-white transition-colors group"
+            className="flex items-center gap-2 hover:text-white transition-colors group shrink-0"
           >
             <span>BACK TO TOP</span>
             <div className="p-2 rounded-full bg-zinc-900 border border-zinc-800 group-hover:border-blue-500 transition-colors">
